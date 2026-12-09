@@ -1,0 +1,28 @@
+# Data is never committed (brief 2.3). Only placeholders and the snapshot record.
+data/**
+!data/raw/
+!data/interim/
+!data/processed/
+!data/**/.gitkeep
+!data/SNAPSHOT.md
+
+# Credentials
+kaggle.json
+.kaggle/
+.env
+.env.*
+*.pem
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+mlruns/
+*.egg-info/
+build/
+dist/
