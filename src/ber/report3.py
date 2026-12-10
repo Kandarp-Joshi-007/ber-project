@@ -103,6 +103,42 @@ def _worst(row: dict[str, Any] | None, key: str) -> str:
     return f"{row[key]} {row['coverage']:.1%}" if row else ""
 
 
+def _rolling_section(t: dict[str, Any]) -> list[str]:
+    """Static 2024 calibration against the rolling, scale-split recalibration (D-020)."""
+    rows = []
+    for tier, info in t.items():
+        for lvl, c in info.get("conformal_rolling", {}).items():
+            static = info["conformal"][lvl]
+            worst = c["worst_month"]
+            low_type = c["by_group"]["dwellingtypedescr"]
+            rows.append(
+                {
+                    "tier": tier,
+                    "target": f"{float(lvl):.0%}",
+                    "static_coverage": static["coverage_test"],
+                    "static_width": static["width"],
+                    "rolling_coverage": c["coverage_test"],
+                    "rolling_after_switch": c["coverage_after_switch"],
+                    "rolling_width": c["mean_width"],
+                    "worst_month": f"{worst['ym']} {worst['cov']:.1%}" if worst else "",
+                    "worst_type": _worst(low_type[0], "dwellingtypedescr") if low_type else "",
+                }
+            )
+    if not rows:
+        return []
+    return [
+        "### Recalibrated intervals (D-020)",
+        "",
+        "Each test month is calibrated on the 3 months before it, separately for old-scale "
+        "and new-scale certificates, after shifting by that group's median error. A month "
+        "never sees its own or later labels. `after_switch` is June 2026 onward, when "
+        "certificates use DEAP 4.3. Widths are full interval widths (kWh/m²/yr).",
+        "",
+        *_md(pl.DataFrame(rows)),
+        "",
+    ]
+
+
 def render(results: pl.DataFrame, details: dict[str, Any]) -> str:
     lad = ladder(results)
     n = details["n"]
@@ -183,6 +219,7 @@ def render(results: pl.DataFrame, details: dict[str, Any]) -> str:
         "",
         *_md(pl.DataFrame(rows)),
         "",
+        *_rolling_section(t),
         "## Drift (T3.4): error and bias by half-year",
         "",
         "Bias is mean(predicted - actual); positive means the model rates homes worse "

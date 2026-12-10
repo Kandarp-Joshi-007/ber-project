@@ -67,6 +67,8 @@ def test_run_and_report_on_synthetic_data(tmp_path: Path, monkeypatch: Any) -> N
     assert (tmp_path / "reports" / "experiments.csv").exists()
     details = json.loads((tmp_path / "reports" / "03_details.json").read_text())
     assert 0.5 < details["tiers"]["T0"]["conformal"]["0.9"]["coverage_test"] <= 1.0
+    roll = details["tiers"]["T0"]["conformal_rolling"]["0.9"]
+    assert 0.7 < roll["coverage_test"] <= 1.0 and roll["mean_width"] > 0
     text = render(res, details)
     assert "Information ladder" in text and ladder(res).height == 3
     assert out["extra"]["n"]["test"] > 0

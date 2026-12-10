@@ -5,8 +5,10 @@ Usage:
     uv run python -m ber.train --sample 50000  # quick run on a random subset
 
 Protocol (PROJECT_BRIEF.md section 6, D-012, D-017):
-- Fit on train (<= 2023). Early stopping uses the last 10% of train by date, never val/test.
-- Conformal intervals are calibrated on validation (2024), applied to test (2025+).
+- Fit on train (<= 2023). Early stopping watches MAE on validation (2024), never test (D-019).
+- Static conformal intervals are calibrated on validation (2024) and applied to test (2025+).
+  Recalibrated intervals use a rolling 3-month window of earlier labelled certificates,
+  split by rating scale (D-020); each month only sees labels from before it.
 - Headline numbers use homes not seen in an earlier period (fp_seen_before is False).
 - Test is used once, for reporting. Nothing is tuned on it.
 """
@@ -26,7 +28,7 @@ import numpy as np
 import polars as pl
 
 from ber.baselines import GroupMedian, decade
-from ber.conformal import conformal_quantile, coverage
+from ber.conformal import conformal_quantile, coverage, rolling_mondrian
 from ber.features import TIERS, tier_columns, to_model_frame
 from ber.io import CLEAN_FILE, TARGET
 from ber.metrics import band_metrics, block_bootstrap_ci, regression_metrics
@@ -34,7 +36,8 @@ from ber.scales import fossil_free, new_band
 
 PARAMS: dict[str, Any] = {
     "objective": "regression",
-    "learning_rate": 0.1,
+    "learning_rate": 0.05,
+    "metric": "l1",
     "num_leaves": 127,
     "min_data_in_leaf": 100,
     "feature_fraction": 0.8,
@@ -47,11 +50,14 @@ PARAMS: dict[str, Any] = {
     "force_row_wise": True,
     "verbose": -1,
 }
-MAX_ROUNDS = 3000
+MAX_ROUNDS = 8000
 EARLY_STOP = 100
 LEVELS = (0.8, 0.9)
 GROUPS = ("countyname", "dwellingtypedescr")
 MIN_GROUP = 200  # smallest group reported in the coverage tables
+ROLL_WINDOW = 3  # months of earlier certificates used to recalibrate intervals (D-020)
+ROLL_MIN_ROWS = 500  # below this, a scale group borrows the whole window
+SWITCH = "2026-06"  # first full month on the new scale and DEAP 4.3 (24 May 2026)
 
 
 def tier_fossil_free(tier: str) -> pl.Expr:
@@ -117,10 +123,10 @@ def evaluate(
     return res, d.select([c for c in keep if c in d.columns])
 
 
-def fit_lgbm(train: pl.DataFrame, cols: list[str]) -> tuple[lgb.Booster, dict[str, list[str]]]:
-    tr = train.sort("assessment_date")
-    cut = int(tr.height * 0.9)
-    fit, es = tr[:cut], tr[cut:]
+def fit_lgbm(
+    fit: pl.DataFrame, es: pl.DataFrame, cols: list[str]
+) -> tuple[lgb.Booster, dict[str, list[str]]]:
+    """Train on `fit`, stop when MAE on `es` has not improved for EARLY_STOP rounds."""
     x_fit, cats = to_model_frame(fit, cols)
     x_es, _ = to_model_frame(es, cols, cats)
     dfit = lgb.Dataset(x_fit, fit[TARGET].to_numpy(), free_raw_data=True)
@@ -140,6 +146,66 @@ def predict(
 ) -> np.ndarray:
     x, _ = to_model_frame(df, cols, cats)
     return np.asarray(booster.predict(x, num_iteration=booster.best_iteration))
+
+
+def rolling_intervals(
+    d_val: pl.DataFrame, d_test: pl.DataFrame
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Static vs rolling scale-split conformal on test (D-020), plus serving offsets.
+
+    The calibration pool is every labelled validation and test certificate; each test month
+    only draws on the ROLL_WINDOW months before it.
+    """
+
+    def stream(d: pl.DataFrame) -> pl.DataFrame:
+        scale = pl.col("rating_scale") if "rating_scale" in d.columns else pl.lit("all")
+        return d.select(
+            month=pl.col("assessment_date").dt.truncate("1mo"),
+            scale=scale.fill_null("unknown").replace({"unknown": "old"}),
+            resid=pl.col(TARGET) - pl.col("pred"),
+            **{g: pl.col(g) for g in GROUPS},
+        )
+
+    pool = pl.concat([stream(d_val), stream(d_test)])
+    target = stream(d_test)
+    out: dict[str, Any] = {}
+    serving: dict[str, Any] = {}
+    for lvl in LEVELS:
+        r = rolling_mondrian(pool, target, lvl, ROLL_WINDOW, "scale", ROLL_MIN_ROWS)
+        r = r.with_columns(
+            hit=(pl.col("resid") >= pl.col("lo")) & (pl.col("resid") <= pl.col("hi")),
+            width=pl.col("hi") - pl.col("lo"),
+            ym=pl.col("month").dt.strftime("%Y-%m"),
+        )
+        finite = r.filter(pl.col("width").is_finite())
+        monthly = finite.group_by("ym").agg(cov=pl.col("hit").mean()).sort("ym")
+        post = finite.filter(pl.col("ym") >= SWITCH)
+        out[str(lvl)] = {
+            "coverage_test": float(finite["hit"].mean()),  # type: ignore[arg-type]
+            "mean_width": float(finite["width"].mean()),  # type: ignore[arg-type]
+            "coverage_after_switch": float(post["hit"].mean()) if post.height else None,  # type: ignore[arg-type]
+            "worst_month": monthly.sort("cov").row(0, named=True) if monthly.height else None,
+            "rows_without_history": r.height - finite.height,
+            "by_group": {
+                g: finite.group_by(g)
+                .agg(n=pl.len(), coverage=pl.col("hit").mean())
+                .filter(pl.col("n") >= MIN_GROUP)
+                .sort("coverage")
+                .to_dicts()
+                for g in GROUPS
+            },
+        }
+        # What an API serving today would use: the latest window, new-scale certificates.
+        last = pool["month"].max()
+        latest = pool.filter(pl.col("month") > pl.lit(last).dt.offset_by(f"-{ROLL_WINDOW}mo"))
+        new = latest.filter(pl.col("scale") == "new")
+        use = new if new.height >= ROLL_MIN_ROWS else latest
+        res = use["resid"].to_numpy()
+        if res.size:
+            shift = float(np.median(res))
+            q = conformal_quantile(np.abs(res - shift), lvl)
+            serving[str(lvl)] = {"lo": shift - q, "hi": shift + q, "n": int(res.size)}
+    return out, serving
 
 
 def coverage_by_group(d: pl.DataFrame, q: float, group: str) -> pl.DataFrame:
@@ -243,7 +309,7 @@ def run(
     for tier in tiers:
         cols = tier_columns(tier)
         t0 = time.time()
-        booster, cats = fit_lgbm(train, cols)
+        booster, cats = fit_lgbm(train, val, cols)
         info: dict[str, Any] = {
             "n_features": len(cols),
             "rounds": booster.best_iteration,
@@ -275,6 +341,7 @@ def run(
                 "by_group": {g: coverage_by_group(d_test, q, g).to_dicts() for g in GROUPS},
             }
         info["conformal"] = conf
+        info["conformal_rolling"], serving = rolling_intervals(d_val, d_test)
 
         # MAE slices (brief section 6) and drift by half-year
         info["mae_by_type"] = (
@@ -324,7 +391,8 @@ def run(
         # Side comparison with prior work: random 80/20 over all periods (brief section 6)
         shuffled = df.sample(fraction=1.0, shuffle=True, seed=7)
         cut = int(shuffled.height * 0.8)
-        rb, rcats = fit_lgbm(shuffled[:cut], cols)
+        stop = int(cut * 0.9)
+        rb, rcats = fit_lgbm(shuffled[:stop], shuffled[stop:cut], cols)
         r_rand, _ = evaluate(
             shuffled[cut:],
             predict(rb, shuffled[cut:], cols, rcats),
@@ -344,6 +412,7 @@ def run(
                     "columns": cols,
                     "categories": cats,
                     "conformal_q": {k: v["q"] for k, v in conf.items()},
+                    "interval_new_scale": serving,
                 }
             ),
             encoding="utf-8",

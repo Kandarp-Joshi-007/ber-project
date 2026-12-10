@@ -44,3 +44,12 @@ def test_render_has_all_sections() -> None:
     text = render_scale_audit(df)
     for heading in ("berrating range per label", "outside their label", "by assessment year"):
         assert heading in text
+
+
+def test_yearly_table_column_order_is_fixed() -> None:
+    # polars pivot orders columns by first appearance; the report must not depend on it.
+    from ber.scale_audit import render_scale_audit
+
+    df = _df().with_columns(rating_scale=pl.Series(["new", "old", "unknown", "old", "new"]))
+    text = render_scale_audit(df)
+    assert "| year | unknown | old | new |" in text
