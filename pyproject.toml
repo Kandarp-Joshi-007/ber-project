@@ -23,6 +23,7 @@ dev = [
     "ruff>=0.7",
     "mypy>=1.13",
     "types-PyYAML",
+    "numpy>=2.4.6",
 ]
 
 [build-system]
