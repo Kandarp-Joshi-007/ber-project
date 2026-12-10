@@ -1,0 +1,7 @@
+# Evaluation protocol, PROJECT_BRIEF.md section 6. Fixed: do not change without the owner's approval.
+split:
+  date_column: dateofassessment
+  train_end: 2023-12-31
+  val_start: 2024-01-01
+  val_end: 2024-12-31
+  test_start: 2025-01-01
