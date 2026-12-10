@@ -29,3 +29,8 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 
 ## D-006 Research study first, homeowner tool second; 6-week timeline (2026-12-09)
 - **What:** T3.5 (neural model) and Phase 4 (what-if) are stretch goals that start only after Phase 3 passes review.
+
+## D-007 Snapshot differs from the brief's stated shape (2026-12-10)
+- **What:** The pinned file (HF revision `33a9fb6`, see `data/SNAPSHOT.md`) has 1,450,161 rows, matching the brief, but 252 columns, not 254, and is about 182 MB, not ~240 MB.
+- **Why it matters:** The brief's figures came from the Kaggle uploader's notebook. The mirror may drop or rename two columns, or use different compression.
+- **Action:** Data wins (brief, top note). T1.2 lists the full column set and checks that every column named in brief section 2.2 is present. Owner to be told in the Phase 1 report.
