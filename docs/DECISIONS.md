@@ -33,4 +33,6 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 ## D-007 Snapshot differs from the brief's stated shape (2026-12-10)
 - **What:** The pinned file (HF revision `33a9fb6`, see `data/SNAPSHOT.md`) has 1,450,161 rows, matching the brief, but 252 columns, not 254, and is about 182 MB, not ~240 MB.
 - **Why it matters:** The brief's figures came from the Kaggle uploader's notebook. The mirror may drop or rename two columns, or use different compression.
-- **Action:** Data wins (brief, top note). T1.2 lists the full column set and checks that every column named in brief section 2.2 is present. Owner to be told in the Phase 1 report.
+- **Finding:** The two missing columns are `totalprimaryenergyfact` and `totalco2emissions`. Both are on the brief's Leaky list, so no feature tier is affected.
+- **Also seen at download (for Phase 1 cleaning rules):** `dateofassessment` is text such as "Apr  1 2008 12:00AM", with parsed years up to 2703. `berrating` ranges from -473 to 32,135.
+- **Action:** Data wins (brief, top note). T1.2 confirms the full column set; T1.5 adds explicit, counted rules for impossible dates and `berrating` outliers. Owner to be told in the Phase 1 report.
