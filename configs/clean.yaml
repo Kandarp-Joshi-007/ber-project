@@ -1,0 +1,31 @@
+# Phase 1 cleaning rules (PROJECT_BRIEF.md T1.5). Each rule is logged with the rows it removes.
+# Decisions behind every value: docs/DECISIONS.md D-008 to D-013.
+clean:
+  # Latest assessment date accepted: the day the snapshot was pinned (data/SNAPSHOT.md).
+  snapshot_date: 2026-12-10
+  # BERs became mandatory for new dwellings on 1 Jan 2007; earlier dates are entry errors.
+  min_assessment_date: 2007-01-01
+  # D-003: design-stage ratings are out of scope.
+  drop_rating_types: [Provisional]
+  # D-004: every type below is a dwelling. Any other value is dropped and counted.
+  domestic_dwelling_types:
+    - Detached house
+    - Semi-detached house
+    - Mid-terrace house
+    - End of terrace house
+    - House
+    - Mid-floor apartment
+    - Top-floor apartment
+    - Ground-floor apartment
+    - Apartment
+    - Maisonette
+    - Basement Dwelling
+  # A home cannot be rated more than one year before the year it was built.
+  max_build_years_after_assessment: 1
+  # Two-sided percentile cuts, computed on the rows left after the rules above.
+  floor_area_quantiles: [0.0001, 0.9999]
+  berrating_quantiles: [0.0001, 0.9999]
+  # Brief rule 8.3: a rule may not remove more than this share of its input rows
+  # unless the owner approved it by name.
+  max_drop_fraction: 0.02
+  approved_large_drops: [provisional_rating]
