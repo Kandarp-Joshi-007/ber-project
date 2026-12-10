@@ -15,6 +15,10 @@ data = [
     "pyarrow>=17",
     "polars>=1.10",
 ]
+model = [
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+]
 
 [dependency-groups]
 dev = [
@@ -55,3 +59,7 @@ source = ["src/ber"]
 [[tool.mypy.overrides]]
 module = ["pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# Report prose is written as long f-strings.
+"src/ber/report3.py" = ["E501"]

@@ -1,0 +1,30 @@
+# Phase 3 model settings (PROJECT_BRIEF.md T3.2, T3.3). Decisions: docs/DECISIONS.md D-017 to D-020.
+# Chosen once, before seeing test results; not tuned on test.
+lightgbm:
+  objective: regression        # L2: predicts the conditional mean rating
+  metric: [l1, l2]             # early stopping watches l1 (MAE, the headline metric)
+  learning_rate: 0.05
+  num_leaves: 127
+  min_data_in_leaf: 200
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  lambda_l2: 1.0
+  max_bin: 255
+  seed: 42
+  deterministic: true
+  force_row_wise: true
+  num_threads: 4
+  verbosity: -1
+training:
+  max_rounds: 5000
+  early_stopping_rounds: 100
+conformal:
+  levels: [0.8, 0.9]
+  modes: [absolute, scaled]
+evaluation:
+  bootstrap_reps: 1000
+  bootstrap_seed: 0
+  shap_sample: 5000
+  # Coverage tables list groups with at least this many test rows.
+  min_group_rows: 500

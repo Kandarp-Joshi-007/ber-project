@@ -26,3 +26,6 @@ mlruns/
 *.egg-info/
 build/
 dist/
+
+# Trained model files (regenerate with uv run python -m ber.phase3)
+models/

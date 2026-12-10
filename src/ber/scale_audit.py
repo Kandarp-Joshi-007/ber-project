@@ -20,6 +20,7 @@ from ber.scales import NEW_BANDS, NEW_ONLY, OLD_BANDS, OLD_ONLY, band_limits
 # Ratings in the register are rounded to 2 decimals; allow that much at band edges.
 TOL = 0.011
 _LABEL_ORDER = [b for b, _ in OLD_BANDS[:-2]] + [b for b, _ in NEW_BANDS]
+_SCALES = ("unknown", "old", "new")
 
 
 def label_ranges(df: pl.DataFrame) -> pl.DataFrame:
@@ -100,6 +101,8 @@ def render_scale_audit(df: pl.DataFrame) -> str:
         .fill_null(0)
         .sort("year")
     )
+    # Fixed column order: pivot orders columns by first appearance, which varies run to run.
+    yearly = yearly.select("year", *[c for c in _SCALES if c in yearly.columns])
     monthly = (
         df.filter(pl.col("assessment_date") >= pl.date(2026, 1, 1))
         .with_columns(month=pl.col("assessment_date").dt.strftime("%Y-%m"))
@@ -109,6 +112,7 @@ def render_scale_audit(df: pl.DataFrame) -> str:
         .fill_null(0)
         .sort("month")
     )
+    monthly = monthly.select("month", *[c for c in _SCALES if c in monthly.columns])
     a_low = df.filter((pl.col("energyrating") == "A") & (pl.col("berrating") <= 42)).height
     first_new: object = df.filter(pl.col("energyrating").is_in(NEW_ONLY))["assessment_date"].min()
     lines = [
