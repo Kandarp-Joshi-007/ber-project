@@ -57,3 +57,12 @@ def test_fingerprint_uses_shell_geometry_not_ratings() -> None:
     assert "berrating" not in FINGERPRINT_COLUMNS
     assert "uvaluewall" not in FINGERPRINT_COLUMNS
     assert "groundfloorarea(sq_m)" in FINGERPRINT_COLUMNS
+
+
+def test_exact_duplicates_never_straddle_splits(frame_factory: Any) -> None:
+    # Exact duplicates share every raw column, the assessment date included, so the
+    # time split always puts them on the same side (checked on the snapshot: 0 of
+    # 14,890 duplicate groups span two splits).
+    rows = [{"d": date(2023, 12, 31)}, {"d": date(2023, 12, 31)}, {"d": date(2024, 1, 1)}]
+    out = add_split_columns(_frame(frame_factory, rows), CFG)
+    assert out["split"].to_list() == ["train", "train", "val"]

@@ -35,9 +35,9 @@ Regenerate everything with `uv run python -m ber.phase1`.
 | val | 132,436 | 2024 | 1,741 |
 | test | 297,203 | 2025-01-01 to 2026-09-30 | 1,906 |
 
-## Needs the owner
+## Owner decisions
 
-- **Approve the feature tiers** in `docs/feature_tiers.csv` (D-013). Phase 1 is not done until this is approved. Three agent choices to confirm are listed in D-013.
+- Feature tiers in `docs/feature_tiers.csv` approved by the owner on 2026-12-10 (D-013).
 - **Note:** the provisional rule removes 2.89%, over the brief's 2% limit; it runs because you approved it on 2026-12-09 (D-009).
 - **Note:** 38,037 exact duplicate rows (2.70%) are kept and flagged, not dropped (D-011). Dropping them would need your approval.
 

@@ -57,7 +57,7 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 
 ## D-011 Exact duplicate rows are kept and flagged (2026-12-10)
 - **What:** 38,037 cleaned rows (2.70%) are identical to another row in all 252 columns. They are kept, with `exact_dup_count`.
-- **Why:** In the raw file they are mostly semi-detached houses, mid-floor flats and mid-terraces, about half of them new builds, typically assessed on the same day. Identical flats in one block are distinct homes with identical inputs, and there is no certificate ID to tell a true duplicate apart. Dropping them would also exceed the 2% rule limit. They share an assessment date, so they never straddle train and test.
+- **Why:** In the raw file they are mostly semi-detached houses, mid-floor flats and mid-terraces, about half of them new builds, typically assessed on the same day. Identical flats in one block are distinct homes with identical inputs, and there is no certificate ID to tell a true duplicate apart. Dropping them would also exceed the 2% rule limit. They share an assessment date, so they never straddle train and test: checked on the snapshot, 0 of 14,890 duplicate groups span two splits (and a unit test pins this).
 - **Alternatives:** Keep one per group (needs owner approval, over 2%); down-weight in training (Phase 3 option).
 
 ## D-012 Repeat-assessment fingerprint and the headline evaluation set (2026-12-10)
@@ -66,7 +66,8 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 - **Limitation:** If assessors re-measure areas differently, real repeats are missed, so 0.6% to 1.3% is a lower bound on repeats. Phase 3 will rerun the headline numbers with the coarse key as a sensitivity check. `sa_code` (small area) is empty in this snapshot, so it cannot help.
 - **Owner approval:** fingerprinting approved in the plan (2026-12-09); exact key is an agent choice.
 
-## D-013 Draft feature tiers (2026-12-10, awaiting owner approval)
+## D-013 Feature tiers (2026-12-10, approved)
 - **What:** `docs/feature_tiers.csv` assigns all 252 raw columns plus 6 pipeline columns: T0 6, T1 10, T2 140, Leaky 41, Drop 61. Leaky includes every DEAP output (primary energy, delivered energy, CO2, EPC/CPC, heat loss indicator, MPCDER, renewable ratios) and DEAP lookup factors.
 - **Agent choices to confirm:** T1 adds chimneys, open flues, underfloor heating and PV panel count to the brief's list; `firstwalltype_description` stays T2 (a coarse cavity/solid/timber version could be T1); `purposeofrating` is dropped because "Grant Support" marks post-works homes.
 - **Leakage screen:** only `energyrating` passes R2 0.9 on its own. `epc` (0.86) and `co2rating` (0.86) come close and are Leaky anyway.
+- **Owner approval:** 2026-12-10 ("tiers ok"), including the three agent choices above.
