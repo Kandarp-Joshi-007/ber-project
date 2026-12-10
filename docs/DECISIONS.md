@@ -71,3 +71,17 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 - **Agent choices to confirm:** T1 adds chimneys, open flues, underfloor heating and PV panel count to the brief's list; `firstwalltype_description` stays T2 (a coarse cavity/solid/timber version could be T1); `purposeofrating` is dropped because "Grant Support" marks post-works homes.
 - **Leakage screen:** only `energyrating` passes R2 0.9 on its own. `epc` (0.86) and `co2rating` (0.86) come close and are Leaky anyway.
 - **Owner approval:** 2026-12-10 ("tiers ok"), including the three agent choices above.
+
+## D-014 New-scale thresholds as applied match the published ones (2026-12-10)
+- **What:** Reading edges from the 80,598 new-scale labels gives A/B 75, B/C 150.01, C/D 225.01, D/E 275.01, E/F 325, F/G 375. No label sits more than 0.01 on the wrong side. `ber.scales.new_band` uses the published values (D-002), which agree with 99.54% of new-scale labels. Of the 369 disagreements, 364 are A homes at or below 42 that our fossil-free rule calls A0 (D-015). The other 5 sit 0.01 above an edge (rounding).
+- **Why:** RQ2 asked for thresholds "as applied in practice". The labels show the published table is what SEAI applies, so no threshold needs estimating.
+
+## D-015 A0 needs more than a rating of 42 or less (2026-12-10)
+- **What:** `fossil_free()` calls a home fossil-free when: no fossil main space or water heating fuel (a missing fuel, mostly group heating, does not disqualify); no fossil secondary space heater; and, where the new-scale fields exist, `issystemapplicable` is not 0 and `overrideisfossilfuelusedonsite` is not 1. `new_band` gives A0 when the rating is at most 42 and the home is fossil-free. On new-scale certificates at or below 42 this matches the register for 97.7% of homes: all 11,995 A0 are found, and 364 A homes are wrongly called A0.
+- **ASSUMPTION:** `supplshfuel` codes 28, 11, 12 and 28030 are non-fossil. The codes have no published key (search found none), so these were inferred from the snapshot. They are the only secondary-heater codes that appear on A0 certificates.
+- **Limitation for re-rating (RQ3):** Older certificates lack the two new-scale flags. Without them the rule's precision drops to 84.7%, so the 99,725 older certificates re-rated A0 are an upper bound (about 84,500 at that precision).
+
+## D-016 Re-rating counts certificates, with a per-home sensitivity check (2026-12-10)
+- **What:** `reports/02_scales.md` re-rates all 1,406,804 cleaned certificates. It also re-rates the latest certificate per building shell (`fp_id`, 1,239,045), which stands in for homes.
+- **Results:** 37.4% meet the new grant target B (at most 150), against 28.1% for the old B2 (at most 125). 130,376 certificates (121,972 per shell) sit between 125 and 150: they missed the old target and meet the new one. 425,668 (402,972 per shell) are in C, the band just below B.
+- **Caveat:** These are counts from the register, not the national housing stock (brief trap 7).
