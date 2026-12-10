@@ -136,7 +136,7 @@ def new_band(value: str = "berrating", fossil_free_col: str = "fossil_free") -> 
     )
 
 
-def fossil_free(use_new_scale_flags: bool = True) -> pl.Expr:
+def fossil_free(use_new_scale_flags: bool = True, main_fuels_only: bool = False) -> pl.Expr:
     """Best available proxy for the A0 Zero Emission Building test (D-015).
 
     No fossil main space or water heating fuel (missing counts as no: mostly group
@@ -146,6 +146,8 @@ def fossil_free(use_new_scale_flags: bool = True) -> pl.Expr:
     main_ok = ~pl.col("mainspaceheatingfuel").is_in(FOSSIL_FUELS).fill_null(False) & ~pl.col(
         "mainwaterheatingfuel"
     ).is_in(FOSSIL_FUELS).fill_null(False)
+    if main_fuels_only:
+        return main_ok.alias("fossil_free")
     secondary_ok = (pl.col("hssupplheatfraction").fill_null(0.0) == 0.0) | pl.col(
         "supplshfuel"
     ).is_in(NON_FOSSIL_SECONDARY_CODES).fill_null(False)
