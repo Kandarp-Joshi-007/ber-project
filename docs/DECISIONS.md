@@ -85,3 +85,13 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 - **What:** `reports/02_scales.md` re-rates all 1,406,804 cleaned certificates. It also re-rates the latest certificate per building shell (`fp_id`, 1,239,045), which stands in for homes.
 - **Results:** 37.4% meet the new grant target B (at most 150), against 28.1% for the old B2 (at most 125). 130,376 certificates (121,972 per shell) sit between 125 and 150: they missed the old target and meet the new one. 425,668 (402,972 per shell) are in C, the band just below B.
 - **Caveat:** These are counts from the register, not the national housing stock (brief trap 7).
+
+## D-017 Phase 3 modelling protocol (2026-12-10)
+- **What:** One LightGBM regression per tier on `berrating`, with fixed parameters (`ber.train.PARAMS`; squared-error loss, learning rate 0.1, 127 leaves) and no tuning. Early stopping uses the last 10% of the training period by date (late 2023), never validation or test. Conformal intervals are calibrated on 2024 and applied to 2025-26. Headline numbers use test homes not seen in an earlier period (D-012). Bands come from predictions through `new_band`. T0 never predicts A0 (it knows no fuels), T1 uses main fuels only, and T2 uses the full fossil-free rule.
+- **Why:** The brief says simple first, no tuning on test, and report negative results. Squared error predicts the mean, which R2 and RMSE need. Its MAE is slightly worse than a median-based loss would give.
+- **Alternatives:** L1/Huber loss (better MAE, worse RMSE); tuning on validation (deferred: fixed defaults keep the tier comparison fair).
+
+## D-018 Calibrated intervals break where the rating method changed (2026-12-10, finding)
+- **What:** Models trained on certificates up to 2023 overpredict later ones. T2's mean error is about +10 kWh/m2/yr on old-scale test certificates and about +29 on new-scale ones, steady from month to month after the switch (`reports/03_models.md`). With the same surveyed inputs, a certificate issued on the new scale has a `berrating` about 20 lower than an old-scale one.
+- **ASSUMPTION:** This reflects the DEAP methodology update that came with the new scale (e.g. changed primary energy factors), not a change in homes. Not verified against SEAI documentation yet.
+- **Consequence:** 90% conformal intervals calibrated on 2024 cover 90% of test homes for T0 and 89.5% for T1, but only 81% for T2, where the shift is large relative to the error. Coverage also drops for groups such as Dublin 6 and top-floor apartments. Options for later: recalibrate on new-scale certificates only, add a new-scale indicator once there is enough new-scale training data, or use Mondrian (per-group) conformal.
