@@ -1,1 +1,259 @@
 column,tier,reason
+countyname,T0,location; on every property listing
+dwellingtypedescr,T0,house or apartment type; on every listing
+year_of_construction,T0,build year or era; usually on listings
+typeofrating,T0,new build (Final) or existing; public. Only Existing and Final remain after cleaning
+energyrating,Leaky,band label derived from the target
+berrating,Leaky,the target
+groundfloorarea(sq_m),T0,total floor area; on most listings
+uvaluewall,T2,surveyor input to DEAP
+uvalueroof,T2,surveyor input to DEAP
+uvaluefloor,T2,surveyor input to DEAP
+uvaluewindow,T2,surveyor input to DEAP
+uvaluedoor,T2,surveyor input to DEAP
+wallarea,T2,surveyor input to DEAP
+roofarea,T2,surveyor input to DEAP
+floorarea,T2,surveyor input to DEAP
+windowarea,T2,surveyor input to DEAP
+doorarea,T2,surveyor input to DEAP
+nostoreys,T0,number of storeys; visible from the street
+co2rating,Leaky,DEAP output (CO2 per m2); single-feature R2 0.86
+mainspaceheatingfuel,T1,main heating fuel; owner knows it
+mainwaterheatingfuel,T1,main hot-water fuel; owner knows it
+hsmainsystemefficiency,T2,surveyor input to DEAP
+multidwellingmprn,T2,"shared electricity meter flag; administrative, surveyor-recorded"
+tgdledition,T2,surveyor input to DEAP
+mpcdervalue,Leaky,DEAP-computed maximum permitted CO2 emission rate for Part L compliance
+hseffadjfactor,Leaky,DEAP intermediate value looked up from other inputs
+hssupplheatfraction,T2,surveyor input to DEAP
+hssupplsystemeff,T2,surveyor input to DEAP
+whmainsystemeff,T2,surveyor input to DEAP
+wheffadjfactor,Leaky,DEAP intermediate value looked up from other inputs
+supplshfuel,T2,surveyor input to DEAP
+supplwhfuel,T2,surveyor input to DEAP
+shrenewableresources,T2,surveyor input to DEAP
+whrenewableresources,T2,surveyor input to DEAP
+noofchimneys,T1,count of chimneys; owner can count them
+noofopenflues,T1,count of open fireplaces/flues; owner can count them
+nooffansandvents,T2,surveyor input to DEAP
+nooffluelessgasfires,T2,surveyor input to DEAP
+draftlobby,T2,surveyor input to DEAP
+ventilationmethod,T1,natural or mechanical ventilation; owner knows if there is an MVHR/extract unit
+fanpowermanudeclaredvalue,T2,surveyor input to DEAP
+heatexchangereff,T2,surveyor input to DEAP
+structuretype,T1,"masonry, timber or steel frame; owner usually knows ('Please select' = unknown)"
+suspendedwoodenfloor,T2,surveyor input to DEAP
+percentagedraughtstripped,T2,surveyor input to DEAP
+noofsidessheltered,T2,surveyor input to DEAP
+permeabilitytest,T2,surveyor input to DEAP
+permeabilitytestresult,T2,surveyor input to DEAP
+tempadjustment,Leaky,DEAP intermediate value looked up from other inputs
+heatsystemcontrolcat,T2,surveyor input to DEAP
+heatsystemresponsecat,T2,surveyor input to DEAP
+nocentralheatingpumps,T2,surveyor input to DEAP
+chboilerthermostatcontrolled,T2,surveyor input to DEAP
+nooilboilerheatingpumps,T2,surveyor input to DEAP
+obboilerthermostatcontrolled,T2,surveyor input to DEAP
+obpumpinsidedwelling,T2,surveyor input to DEAP
+nogasboilerheatingpumps,T2,surveyor input to DEAP
+warmairheatingsystem,T2,surveyor input to DEAP
+undergroundheating,T1,underfloor heating yes/no; owner knows
+groundflooruvalue,T2,surveyor input to DEAP
+storagelosses,T2,surveyor input to DEAP
+manulossfactoravail,T2,surveyor input to DEAP
+solarhotwaterheating,T1,solar thermal panels present; visible
+elecimmersioninsummer,T2,surveyor input to DEAP
+combiboiler,T2,surveyor input to DEAP
+keephotfacility,T2,surveyor input to DEAP
+waterstoragevolume,T2,surveyor input to DEAP
+declaredlossfactor,T2,surveyor input to DEAP
+tempfactorunadj,Leaky,DEAP intermediate value looked up from other inputs
+tempfactormultiplier,Leaky,DEAP intermediate value looked up from other inputs
+insulationtype,T2,surveyor input to DEAP
+insulationthickness,T2,surveyor input to DEAP
+primarycircuitloss,T2,surveyor input to DEAP
+combiboileraddloss,Leaky,DEAP intermediate value looked up from other inputs
+elecconsumpkeephot,Leaky,DEAP intermediate value looked up from other inputs
+aperturearea,T2,surveyor input to DEAP
+zerolosscollectoreff,T2,surveyor input to DEAP
+collectorheatlosscoeff,T2,surveyor input to DEAP
+annualsolarradiation,T2,surveyor input to DEAP
+overshadingfactor,T2,surveyor input to DEAP
+cylinderstat,T2,surveyor input to DEAP
+solarstoragevolume,T2,surveyor input to DEAP
+volumeofpreheatstore,Drop,"almost empty or constant (98.18% missing, 1 distinct)"
+combinedcylinder,T2,surveyor input to DEAP
+electricityconsumption,T2,surveyor input to DEAP
+swhpumpsolarpowered,T2,surveyor input to DEAP
+chargingbasisheatconsumed,T2,surveyor input to DEAP
+gsdhssupplheatfraction,T2,surveyor input to DEAP
+gsdhssupplsystemeff,T2,surveyor input to DEAP
+distlossfactor,T2,surveyor input to DEAP
+chpunitheatfraction,T2,surveyor input to DEAP
+chpsystemtype,T2,surveyor input to DEAP
+chpsystemtypedescription,T2,surveyor input to DEAP
+groupheatingco2eqemissionsfactor,Drop,"empty (100.0% missing, 0 distinct)"
+groupheatingnonrenewablepef,T2,surveyor input to DEAP
+groupheatingrenewablepef,T2,surveyor input to DEAP
+heatlossfromdistributionsystemoutsidedwelling,T2,surveyor input to DEAP
+chpeleceff,T2,surveyor input to DEAP
+chpheateff,T2,surveyor input to DEAP
+chpfueltype,T2,surveyor input to DEAP
+supplhsfueltypeid,T2,surveyor input to DEAP
+gsdshrenewableresources,T2,surveyor input to DEAP
+gsdwhrenewableresources,T2,surveyor input to DEAP
+solarheatfraction,T2,surveyor input to DEAP
+groundfloorarea,T2,surveyor input to DEAP
+groundfloorheight,T2,surveyor input to DEAP
+firstfloorarea,T2,surveyor input to DEAP
+firstfloorheight,T2,surveyor input to DEAP
+secondfloorarea,T2,surveyor input to DEAP
+secondfloorheight,T2,surveyor input to DEAP
+thirdfloorarea,T2,surveyor input to DEAP
+thirdfloorheight,T2,surveyor input to DEAP
+thermalbridgingfactor,T2,surveyor input to DEAP
+thermalmasscategory,T2,surveyor input to DEAP
+predominantrooftypearea,T2,surveyor input to DEAP
+predominantrooftype,T2,surveyor input to DEAP
+livingareapercent,T2,surveyor input to DEAP
+roominroofarea,T2,surveyor input to DEAP
+purposeofrating,Drop,"why the BER was done; 'Grant Support' marks post-works homes, so it proxies the outcome. ASSUMPTION, owner to confirm"
+dateofassessment,Drop,"split key, not a feature (brief section 6)"
+firstenergytypeid,Drop,numeric code duplicating the energy type description
+firstenergytype_description,T2,surveyor input to DEAP
+firstenerprodcomment,Drop,free text typed by the assessor
+firstenerproddelivered,Leaky,DEAP-computed delivered energy of renewables
+firstpartltotalcontribution,Leaky,DEAP-computed delivered energy of renewables
+firstenerprodconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+firstenerprodco2emissionfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+firstenerconsumedcomment,Drop,free text typed by the assessor
+firstenerconsumeddelivered,Leaky,DEAP-computed delivered energy of renewables
+firstenerconsumedconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+firstenerconsumedco2emissionfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+secondenergytypeid,Drop,numeric code duplicating the energy type description
+secondenergytype_description,T2,surveyor input to DEAP
+secondenerprodcomment,Drop,free text typed by the assessor
+secondenerproddelivered,Leaky,DEAP-computed delivered energy of renewables
+secondpartltotalcontribution,Leaky,DEAP-computed delivered energy of renewables
+secondenerprodconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+secondenerprodco2emissionfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+secondenerconsumedcomment,Drop,"almost empty or constant (99.99% missing, 39 distinct)"
+secondenerconsumeddelivered,Leaky,DEAP-computed delivered energy of renewables
+secondenerconsumedconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+secondenerconsumedco2emissionfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+thirdenergytypeid,Drop,numeric code duplicating the energy type description
+thirdenergytype_description,T2,surveyor input to DEAP
+thirdenerprodcomment,Drop,free text typed by the assessor
+thirdenerproddelivered,Leaky,DEAP-computed delivered energy of renewables
+thirdpartltotalcontribution,Leaky,DEAP-computed delivered energy of renewables
+thirdenerprodconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+thirdenerprodco2emissionfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+thirdenerconsumedcomment,Drop,"almost empty or constant (100.0% missing, 7 distinct)"
+thirdenerconsumeddelivered,Leaky,DEAP-computed delivered energy of renewables
+thirdenerconsumedconvfactor,Drop,fuel conversion or CO2 factor: a constant looked up from the fuel type
+thirdenerconsumedco2emissionfactor,Drop,"almost empty or constant (1.88% missing, 1 distinct)"
+firstboilerfueltype,T2,surveyor input to DEAP
+firstheatgenplanteff,T2,surveyor input to DEAP
+firstpercentageheat,T2,surveyor input to DEAP
+secondboilerfueltype,T2,surveyor input to DEAP
+secondheatgenplanteff,T2,surveyor input to DEAP
+secondpercentageheat,T2,surveyor input to DEAP
+thirdboilerfueltype,T2,surveyor input to DEAP
+thirdheatgenplanteff,T2,surveyor input to DEAP
+thirdpercentageheat,T2,surveyor input to DEAP
+solarspaceheatingsystem,T2,surveyor input to DEAP
+firstwalltype_description,T2,"wall construction (e.g. 300mm filled cavity); detail needs a surveyor. Candidate for a coarse T1 version (cavity/solid/timber), owner to decide"
+firstwalldescription,Drop,free text typed by the assessor
+firstwallarea,T2,surveyor input to DEAP
+firstwalluvalue,T2,surveyor input to DEAP
+firstwallissemiexposed,T2,surveyor input to DEAP
+firstwallagebandid,T2,surveyor input to DEAP
+firstwalltypeid,Drop,numeric code duplicating the wall type description
+secondwalltype_description,T2,surveyor input to DEAP
+secondwalldescription,Drop,free text typed by the assessor
+secondwallarea,T2,surveyor input to DEAP
+secondwalluvalue,T2,surveyor input to DEAP
+secondwallissemiexposed,T2,surveyor input to DEAP
+secondwallagebandid,T2,surveyor input to DEAP
+secondwalltypeid,Drop,numeric code duplicating the wall type description
+thirdwalltype_description,T2,surveyor input to DEAP
+thirdwalldescription,Drop,free text typed by the assessor
+thirdwallarea,T2,surveyor input to DEAP
+thirdwalluvalue,T2,surveyor input to DEAP
+thirdwallissemiexposed,T2,surveyor input to DEAP
+thirdwallagebandid,T2,surveyor input to DEAP
+thirdwalltypeid,Drop,numeric code duplicating the wall type description
+sa_code,Drop,"empty (100.0% missing, 0 distinct)"
+prob_smarea_error_0corr,Drop,"empty (100.0% missing, 0 distinct)"
+prob_smarea_error_100corr,Drop,"empty (100.0% missing, 0 distinct)"
+rer,Leaky,DEAP renewable energy ratio and its primary-energy terms (outputs)
+renewepnren,Leaky,DEAP renewable energy ratio and its primary-energy terms (outputs)
+renewepren,Leaky,DEAP renewable energy ratio and its primary-energy terms (outputs)
+cpc,Leaky,DEAP energy/carbon performance coefficients vs reference; R2 0.86/0.75
+epc,Leaky,DEAP energy/carbon performance coefficients vs reference; R2 0.86/0.75
+capacitytoworkatlowtemperaturelevels,Drop,"empty (100.0% missing, 0 distinct)"
+solarwaterheatingorientation,T2,surveyor input to DEAP
+solarwaterheatingtiltindegreesfromhorizontal,T2,surveyor input to DEAP
+solarwaterheatingovershading,T2,surveyor input to DEAP
+firstsolarpvnopanels,T1,number of PV panels (null = none); owner knows. Phase 3 uses presence and count only
+firstsolarpvpeakpowerperpanel,T2,surveyor input to DEAP
+firstsolarpvorientation,T2,surveyor input to DEAP
+firstsolarpvtilt,T2,surveyor input to DEAP
+firstsolarpvovershading,T2,surveyor input to DEAP
+secondsolarpvnopanels,T2,surveyor input to DEAP
+secondsolarpvpeakpowerperpanel,T2,surveyor input to DEAP
+secondsolarpvorientation,T2,surveyor input to DEAP
+secondsolarpvtilt,T2,surveyor input to DEAP
+secondsolarpvovershading,T2,surveyor input to DEAP
+thirdsolarpvnopanels,T2,surveyor input to DEAP
+thirdsolarpvpeakpowerperpanel,T2,surveyor input to DEAP
+thirdsolarpvorientation,T2,surveyor input to DEAP
+thirdsolarpvtilt,T2,surveyor input to DEAP
+thirdsolarpvovershading,T2,surveyor input to DEAP
+fourthsolarpvnopanels,Drop,"almost empty or constant (100.0% missing, 10 distinct)"
+fourthsolarpvpeakpowerperpanel,Drop,"almost empty or constant (100.0% missing, 19 distinct)"
+fourthsolarpvorientation,Drop,"almost empty or constant (100.0% missing, 5 distinct)"
+fourthsolarpvtilt,Drop,"almost empty or constant (100.0% missing, 23 distinct)"
+fourthsolarpvovershading,Drop,"almost empty or constant (100.0% missing, 2 distinct)"
+fifthsolarpvnopanels,Drop,"almost empty or constant (100.0% missing, 5 distinct)"
+fifthsolarpvpeakpowerperpanel,Drop,"almost empty or constant (100.0% missing, 5 distinct)"
+fifthsolarpvorientation,Drop,"almost empty or constant (100.0% missing, 3 distinct)"
+fifthsolarpvtilt,Drop,"almost empty or constant (100.0% missing, 6 distinct)"
+fifthsolarpvovershading,Drop,"almost empty or constant (100.0% missing, 2 distinct)"
+issolarpvbatterypresent,T1,home battery present; owner knows
+solarbatterycapacity,T2,surveyor input to DEAP
+solarpvenergyoutput,Leaky,DEAP-computed annual generation
+windturbineenergyoutput,Leaky,DEAP-computed annual generation
+firstwindturbinerotordiameter,Drop,"almost empty or constant (100.0% missing, 4 distinct)"
+firstwindturbinehubheight,Drop,"almost empty or constant (100.0% missing, 6 distinct)"
+firstwindturbineterraintype,Drop,"almost empty or constant (100.0% missing, 2 distinct)"
+secondwindturbinerotordiameter,Drop,"empty (100.0% missing, 0 distinct)"
+secondwindturbinehubheight,Drop,"empty (100.0% missing, 0 distinct)"
+secondwindturbineterraintype,Drop,"empty (100.0% missing, 0 distinct)"
+thirdwindturbinerotordiameter,Drop,"empty (100.0% missing, 0 distinct)"
+thirdwindturbinehubheight,Drop,"empty (100.0% missing, 0 distinct)"
+thirdwindturbineterraintype,Drop,"empty (100.0% missing, 0 distinct)"
+ispropertyexemptfromzeb,Drop,"almost empty or constant (94.15% missing, 1 distinct)"
+overrideisfossilfuelusedonsite,T2,new-scale ZEB input (94% missing); Phase 2 uses it for A0
+issystemapplicable,T2,new-scale input (94% missing)
+globalwarmingpotentialvalue,T2,"refrigerant GWP, new-scale input (94% missing)"
+heatlossindicator,Leaky,DEAP output (heat loss per m2); R2 0.73
+shmainprimaryenergy,Leaky,DEAP primary-energy output per end use
+shsecprimaryenergy,Leaky,DEAP primary-energy output per end use
+whmainprimaryenergy,Leaky,DEAP primary-energy output per end use
+whsecprimaryenergy,Leaky,DEAP primary-energy output per end use
+pumpsfansprimaryenergy,Leaky,DEAP primary-energy output per end use
+lightingprimaryenergy,Leaky,DEAP primary-energy output per end use
+coolingprimaryenergy,Leaky,DEAP primary-energy output per end use
+chpinputprimaryenergy,Leaky,DEAP primary-energy output per end use
+chpelecoutputprimaryenergy,Leaky,DEAP primary-energy output per end use
+renewprimaryenergy1,Leaky,DEAP primary-energy output per end use
+renewprimaryenergy2,Leaky,DEAP primary-energy output per end use
+renewprimaryenergy3,Leaky,DEAP primary-energy output per end use
+renewprimaryeptot,Leaky,DEAP renewable energy ratio and its primary-energy terms (outputs)
+assessment_date,Drop,pipeline: parsed date used for the split
+split,Drop,pipeline: train/val/test label
+fp_id,Drop,pipeline: repeat-assessment fingerprint
+fp_seen_before,Drop,pipeline: evaluation filter
+exact_dup_count,Drop,pipeline: duplicate flag
+rating_scale,Drop,"pipeline: scale of the raw label, metadata (trap 2)"
