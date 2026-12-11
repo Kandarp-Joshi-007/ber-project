@@ -32,3 +32,10 @@ def make_frame(rows: list[dict[str, Any]]) -> pl.DataFrame:
 @pytest.fixture
 def frame_factory() -> Any:
     return make_frame
+
+
+@pytest.fixture(scope="session")
+def bundle_dir(tmp_path_factory: pytest.TempPathFactory) -> Any:
+    from serving_fixtures import write_bundle
+
+    return write_bundle(tmp_path_factory.mktemp("models"))
