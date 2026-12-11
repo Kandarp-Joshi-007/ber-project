@@ -28,7 +28,7 @@ import numpy as np
 import polars as pl
 
 from ber.baselines import GroupMedian, decade
-from ber.conformal import conformal_quantile, coverage, rolling_mondrian
+from ber.conformal import binned_calibration, conformal_quantile, coverage, rolling_mondrian
 from ber.features import TIERS, tier_columns, to_model_frame
 from ber.io import CLEAN_FILE, TARGET
 from ber.metrics import band_metrics, block_bootstrap_ci, regression_metrics
@@ -58,6 +58,7 @@ MIN_GROUP = 200  # smallest group reported in the coverage tables
 ROLL_WINDOW = 3  # months of earlier certificates used to recalibrate intervals (D-020)
 ROLL_MIN_ROWS = 500  # below this, a scale group borrows the whole window
 SWITCH = "2026-06"  # first full month on the new scale and DEAP 4.3 (24 May 2026)
+RESID_GRID = 201  # residual quantiles saved for serving (every 0.5 percentile)
 
 
 def tier_fossil_free(tier: str) -> pl.Expr:
@@ -163,6 +164,7 @@ def rolling_intervals(
             month=pl.col("assessment_date").dt.truncate("1mo"),
             scale=scale.fill_null("unknown").replace({"unknown": "old"}),
             resid=pl.col(TARGET) - pl.col("pred"),
+            pred=pl.col("pred"),
             **{g: pl.col(g) for g in GROUPS},
         )
 
@@ -205,6 +207,18 @@ def rolling_intervals(
             shift = float(np.median(res))
             q = conformal_quantile(np.abs(res - shift), lvl)
             serving[str(lvl)] = {"lo": shift - q, "hi": shift + q, "n": int(res.size)}
+            # Residual quantiles for band probabilities in the API (D-021).
+            serving["residual_quantiles"] = [
+                float(v) for v in np.quantile(res, np.linspace(0, 1, RESID_GRID))
+            ]
+            # What the API uses: the same window, split by predicted rating (D-022).
+            serving["bins"] = binned_calibration(use["pred"].to_numpy(), res, LEVELS)
+            serving["window"] = {
+                "first_month": str(use["month"].min()),
+                "last_month": str(last),
+                "scale": "new" if use is new else "all",
+                "n": int(res.size),
+            }
     return out, serving
 
 
@@ -227,6 +241,48 @@ def shap_top(
     imp = np.abs(contrib).mean(axis=0)
     order = np.argsort(-imp)[:k]
     return [(cols[i], float(imp[i])) for i in order]
+
+
+def serving_meta(
+    tier: str,
+    cols: list[str],
+    cats: dict[str, list[str]],
+    conf: dict[str, Any],
+    serving: dict[str, Any],
+    info: dict[str, Any],
+    r_test: Result,
+    df: pl.DataFrame,
+) -> dict[str, Any]:
+    """Everything the API needs next to the booster (D-021)."""
+    numeric = [c for c in cols if c not in cats]
+    ranges = {
+        c: [float(df[c].min()), float(df[c].max())]  # type: ignore[arg-type]
+        for c in numeric
+    }
+    rolling90 = info["conformal_rolling"]["0.9"]
+    return {
+        "tier": tier,
+        "columns": cols,
+        "categories": cats,
+        "numeric_ranges": ranges,
+        "conformal_q": {k: v["q"] for k, v in conf.items()},
+        "interval_new_scale": serving,
+        "test": {
+            "mae": r_test.metrics["mae"],
+            "r2": r_test.metrics["r2"],
+            "macro_f1": r_test.metrics["macro_f1"],
+            "n": r_test.n,
+            "coverage_90_rolling": rolling90["coverage_test"],
+            "coverage_90_by_type": {
+                g["dwellingtypedescr"]: g["coverage"]
+                for g in rolling90["by_group"]["dwellingtypedescr"]
+            },
+        },
+        "rounds": info["rounds"],
+        "train_through": str(df.filter(pl.col("split") == "train")["assessment_date"].max()),
+        "git_sha": git_sha(),
+        "data_hash": data_hash(),
+    }
 
 
 def git_sha() -> str:
@@ -408,12 +464,8 @@ def run(
         booster.save_model(str(model_dir / f"{tier}.txt"), num_iteration=booster.best_iteration)
         (model_dir / f"{tier}_meta.json").write_text(
             json.dumps(
-                {
-                    "columns": cols,
-                    "categories": cats,
-                    "conformal_q": {k: v["q"] for k, v in conf.items()},
-                    "interval_new_scale": serving,
-                }
+                serving_meta(tier, cols, cats, conf, serving, info, r_test, df),
+                indent=1,
             ),
             encoding="utf-8",
         )

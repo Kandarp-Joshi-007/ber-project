@@ -157,3 +157,18 @@ def fossil_free(use_new_scale_flags: bool = True, main_fuels_only: bool = False)
         pl.col("overrideisfossilfuelusedonsite").fill_null(0.0) != 1.0
     )
     return (main_ok & secondary_ok & flags_ok).alias("fossil_free")
+
+
+def new_band_of(value: float, fossil_free: bool) -> str:
+    """Plain-Python twin of `new_band` for one rating (used by the API)."""
+    if value <= NEW_BANDS[0][1] and fossil_free:
+        return "A0"
+    for name, upper in NEW_BANDS[1:]:
+        if value <= upper:
+            return name
+    return NEW_BANDS[-1][0]
+
+
+def is_fossil_free_main(space_fuel: str | None, water_fuel: str | None) -> bool:
+    """Plain-Python twin of `fossil_free(main_fuels_only=True)`; missing counts as no fossil."""
+    return space_fuel not in FOSSIL_FUELS and water_fuel not in FOSSIL_FUELS

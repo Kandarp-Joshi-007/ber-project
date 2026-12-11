@@ -68,3 +68,38 @@ def test_static_shift_is_zero_without_bias_correction() -> None:
     s = _stream()
     out = rolling_mondrian(s, s, 0.9, 3, "grp", 500, bias_shift=False)
     assert (out["shift"] == 0.0).all()
+
+
+def test_binned_calibration_tracks_a_proportional_bias() -> None:
+    from ber.conformal import binned_calibration, binned_lookup
+
+    rng = np.random.default_rng(0)
+    pred = rng.uniform(20, 400, 20000)
+    # Truth sits 25% below the prediction, with noise that grows with the prediction.
+    resid = -0.25 * pred + rng.normal(0, 1, pred.size) * 0.1 * pred
+    bins = binned_calibration(pred, resid, (0.8, 0.9), n_bins=10, grid=101)
+    assert len(bins) == 10
+    assert [b["upper"] for b in bins][-1] == float("inf")
+    low, high = binned_lookup(bins, 30.0), binned_lookup(bins, 390.0)
+    assert low["shift"] == pytest.approx(-0.25 * 30, abs=4)
+    assert high["shift"] == pytest.approx(-0.25 * 390, abs=15)
+    assert high["q"]["0.9"] > low["q"]["0.9"]
+    assert len(low["residual_quantiles"]) == 101
+    # Each bin covers about 90% of fresh data from the same process.
+    p2 = rng.uniform(20, 400, 20000)
+    r2 = -0.25 * p2 + rng.normal(0, 1, p2.size) * 0.1 * p2
+    hits = [
+        abs(r - binned_lookup(bins, p)["shift"]) <= binned_lookup(bins, p)["q"]["0.9"]
+        for p, r in zip(p2[:3000], r2[:3000], strict=True)
+    ]
+    assert np.mean(hits) == pytest.approx(0.9, abs=0.03)
+
+
+def test_binned_calibration_uses_fewer_bins_for_small_samples() -> None:
+    from ber.conformal import binned_calibration
+
+    rng = np.random.default_rng(1)
+    pred = rng.uniform(0, 100, 1200)
+    bins = binned_calibration(pred, rng.normal(0, 5, 1200), (0.9,), n_bins=10, min_rows=500)
+    assert len(bins) == 2
+    assert all(b["n"] >= 500 for b in bins)
