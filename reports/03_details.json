@@ -1,0 +1,4680 @@
+{
+ "tiers": {
+  "T0": {
+   "n_features": 6,
+   "rounds": 211,
+   "fit_seconds": 6.6,
+   "conformal": {
+    "0.8": {
+     "q": 105.29507924360502,
+     "width": 210.59015848721003,
+     "coverage_test": 0.796022309742395,
+     "q_recent": 111.08022137959023,
+     "coverage_test_recent": 0.8118199643071213,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.6358826358826358
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.6425153793574846
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.6889543446244477
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.7109515260323159
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.7142445213379469
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.718625099920064
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.7228007181328546
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.7262553802008608
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.7263697532842038
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.728714718917658
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7305841030310914
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7387012987012987
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.7452222222222222
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.7459287097141556
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.7466192170818505
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.7521319569120287
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.7604456824512534
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7650756693830035
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7696999670293438
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7705263157894737
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.7713523131672598
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.7727272727272727
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.7744468236973591
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.7756728045325779
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.777395788568973
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.7809694793536804
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7824236117680446
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.786533372537489
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.7876815222834251
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.7895390989124805
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.7908847184986595
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.7910830538567765
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.791413527744026
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.7929170045958367
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.7932175351530191
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.7953527435610303
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.8025316455696202
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.8065525876460768
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.8086271824717562
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8234627373193539
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8373683030710602
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.8426470588235294
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8482714468629962
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.856272838002436
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.8601813347876475
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.8605858962914875
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8642386733317464
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.8675066819396716
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.8872679045092838
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.9063270336894002
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.909426098108368
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9279980540014595
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.7625620569919935
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.7652649300338517
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.7738867271941202
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.8000811667059409
+       },
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.8196183661299941
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.8595271210013908
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9326718639262934
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.937687074829932
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "q": 158.0800714709822,
+     "width": 316.1601429419644,
+     "coverage_test": 0.8994537702719635,
+     "q_recent": 165.0265754454058,
+     "coverage_test_recent": 0.9084989011063438,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.772967772967773
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.8281205164992826
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.836637047163363
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.8434256055363322
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.8472746194874463
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.8474847805190644
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.8504781898763705
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.850909090909091
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8581687612208259
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8624447717231223
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8627692998204668
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.864707892039631
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.8665555555555555
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.8682188591385331
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.8704947497871536
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8729537366548042
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.8774373259052924
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.8780085723705902
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.8813760379596679
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.8814035087719299
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.881859962151933
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8821385176184691
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8828936850519584
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.8843683083511777
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8845601436265709
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.8870710295291301
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.8888658726048679
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.8897383122610997
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8905109489051095
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8983842010771993
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.9008764607679466
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.901985111662531
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.9043909348441926
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.9062057240011334
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.9076499724821133
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.9103655483224837
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.9118141097424413
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.9150943396226415
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.9159561510353228
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.9206455951580363
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.9262734584450402
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.9377586626633125
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.9387254901960784
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.9424854501882917
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.945409823058002
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.9455313927329743
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.9497439180537772
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9543766578249336
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.9604810996563574
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.9663105998356615
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.969837022622233
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9725873677460725
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.8766224362339566
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.8814910890137868
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8860734066060206
+       },
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.8904293381037567
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.9185321917628885
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.9204141554628342
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9669560595322466
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9697959183673469
+       }
+      ]
+     }
+    }
+   },
+   "conformal_rolling": {
+    "0.8": {
+     "coverage_test": 0.8009732574323478,
+     "mean_width": 182.95238243553,
+     "coverage_after_switch": 0.798821048077443,
+     "worst_month": {
+      "ym": "2025-11",
+      "cov": 0.7894182864360396
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.657552973342447
+       },
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.658970658970659
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.6768777614138439
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.6947935368043088
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.7148212226066898
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.7226219024780176
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.7268292682926829
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.7371633752244166
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7378691296994927
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.7404677987824415
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.7420107301142991
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7449350649350649
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.7459605026929982
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.7498220640569395
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.7546976426375128
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.756
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.7566024268379729
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.756718124642653
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7722933643771828
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7784371909000989
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.7805267358339985
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.7813370473537604
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7822222222222223
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.7831090651558074
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.7854389086595492
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.7876815222834251
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7878157222590105
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.7882037533512064
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.7903557777124375
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.7917414721723519
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.7950286052475833
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.8003107198342827
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8039692183070068
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.8040010813733441
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.8087262200165426
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.8089157952669235
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.8099104143337066
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.8123930160903801
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.8196994991652755
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8237461037120998
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8342299932750504
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8415492957746479
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.8501827040194885
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.8588235294117647
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.8643187535502719
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.865024818633066
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8650718082996112
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.8698616129252165
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.8885941644562334
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.9087921117502055
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9158384097467137
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9314035514473364
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.760008035124975
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.7711966181486285
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.7714650350283304
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.8069148796899955
+       },
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.8362403100775194
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.8702673466233967
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9334248759744862
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9439455782312925
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "coverage_test": 0.9002902162907175,
+     "mean_width": 284.8697378147015,
+     "coverage_after_switch": 0.9001541290357471,
+     "worst_month": {
+      "ym": "2025-06",
+      "cov": 0.887952016689847
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.7797017797017797
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.830703012912482
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.8434723171565277
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.8442906574394463
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.8468439602691445
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.8483153375829322
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.8516445066480056
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8547864506627393
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8599640933572711
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.8607792207792208
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8642728904847397
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.8660744789887257
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.8691111111111111
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.8726426076833528
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.8735218995364677
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.8736616702355461
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8800959232613909
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8821385176184691
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.8825622775800712
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8839857651245552
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.884272997032641
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.8848337388483374
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8863554757630162
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.8871866295264624
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8876122082585278
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.8884830253545337
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.8891228070175439
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.8932159502848265
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8938646675872953
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.897089091443693
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.8985481586402266
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.9008764607679466
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.902229845626072
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.9055004135649297
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.9076225559648625
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.9081121682523786
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.9082003302146395
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.9159561510353228
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.9176931690929452
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.9189643577673168
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.9302949061662198
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.9393816440801753
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.9397466621020198
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.941101152368758
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.9411764705882353
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.9447815120321768
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.9449337459335079
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9554376657824933
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.9568537609774723
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.961380443714051
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9700802724397957
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9753126001923693
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.8776180735323401
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.8820195032905798
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8870204034780612
+       },
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.894901610017889
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.9178776215536878
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.9238912069231958
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9682406094968108
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9708843537414966
+       }
+      ]
+     }
+    }
+   },
+   "mae_by_type": [
+    {
+     "dwellingtypedescr": "Mid-floor apartment",
+     "n": 22576,
+     "mae": 32.30375881190224
+    },
+    {
+     "dwellingtypedescr": "Maisonette",
+     "n": 3675,
+     "mae": 32.64283259745467
+    },
+    {
+     "dwellingtypedescr": "Apartment",
+     "n": 2,
+     "mae": 52.83155023304168
+    },
+    {
+     "dwellingtypedescr": "Ground-floor apartment",
+     "n": 12942,
+     "mae": 53.71773554100951
+    },
+    {
+     "dwellingtypedescr": "Semi-detached house",
+     "n": 76386,
+     "mae": 62.54618425537126
+    },
+    {
+     "dwellingtypedescr": "Top-floor apartment",
+     "n": 13416,
+     "mae": 64.05978439478659
+    },
+    {
+     "dwellingtypedescr": "End of terrace house",
+     "n": 20817,
+     "mae": 64.45169758744477
+    },
+    {
+     "dwellingtypedescr": "Mid-terrace house",
+     "n": 34847,
+     "mae": 67.69515371942734
+    },
+    {
+     "dwellingtypedescr": "Detached house",
+     "n": 110482,
+     "mae": 78.54545834868127
+    },
+    {
+     "dwellingtypedescr": "Basement Dwelling",
+     "n": 154,
+     "mae": 106.98017895780193
+    }
+   ],
+   "mae_by_decade": [
+    {
+     "decade": 1760,
+     "n": 141,
+     "mae": 125.94641625212219
+    },
+    {
+     "decade": 1770,
+     "n": 25,
+     "mae": 123.75540657447846
+    },
+    {
+     "decade": 1780,
+     "n": 61,
+     "mae": 110.09599802612613
+    },
+    {
+     "decade": 1790,
+     "n": 50,
+     "mae": 159.1077015486024
+    },
+    {
+     "decade": 1800,
+     "n": 456,
+     "mae": 185.11388621276942
+    },
+    {
+     "decade": 1810,
+     "n": 62,
+     "mae": 166.84199466051925
+    },
+    {
+     "decade": 1820,
+     "n": 326,
+     "mae": 172.6867835295186
+    },
+    {
+     "decade": 1830,
+     "n": 283,
+     "mae": 192.15544339804117
+    },
+    {
+     "decade": 1840,
+     "n": 342,
+     "mae": 164.25577228426033
+    },
+    {
+     "decade": 1850,
+     "n": 954,
+     "mae": 175.11956974589637
+    },
+    {
+     "decade": 1860,
+     "n": 369,
+     "mae": 145.9815599157581
+    },
+    {
+     "decade": 1870,
+     "n": 431,
+     "mae": 146.4260746578774
+    },
+    {
+     "decade": 1880,
+     "n": 746,
+     "mae": 158.70239973202516
+    },
+    {
+     "decade": 1890,
+     "n": 3891,
+     "mae": 177.97895888398403
+    },
+    {
+     "decade": 1900,
+     "n": 9215,
+     "mae": 172.960551281622
+    },
+    {
+     "decade": 1910,
+     "n": 2143,
+     "mae": 151.9571806934746
+    },
+    {
+     "decade": 1920,
+     "n": 4005,
+     "mae": 153.33271252154236
+    },
+    {
+     "decade": 1930,
+     "n": 7081,
+     "mae": 134.2017697243329
+    },
+    {
+     "decade": 1940,
+     "n": 6246,
+     "mae": 132.41721439097225
+    },
+    {
+     "decade": 1950,
+     "n": 12270,
+     "mae": 119.16641671059557
+    },
+    {
+     "decade": 1960,
+     "n": 13368,
+     "mae": 102.15754154853701
+    },
+    {
+     "decade": 1970,
+     "n": 32088,
+     "mae": 88.38317493045868
+    },
+    {
+     "decade": 1980,
+     "n": 23182,
+     "mae": 71.37785839351216
+    },
+    {
+     "decade": 1990,
+     "n": 36221,
+     "mae": 62.88927463364425
+    },
+    {
+     "decade": 2000,
+     "n": 73960,
+     "mae": 47.35610222480115
+    },
+    {
+     "decade": 2010,
+     "n": 10495,
+     "mae": 31.1719668974757
+    },
+    {
+     "decade": 2020,
+     "n": 56886,
+     "mae": 7.868044372909484
+    }
+   ],
+   "drift": [
+    {
+     "half": "2024-H1",
+     "n": 60323,
+     "mae": 62.820377566154654,
+     "bias": 35.664457379176895,
+     "mean_true": 162.97092717537285
+    },
+    {
+     "half": "2024-H2",
+     "n": 70372,
+     "mae": 65.70185488479672,
+     "bias": 38.54729972342294,
+     "mean_true": 159.50173165463542
+    },
+    {
+     "half": "2025-H1",
+     "n": 72672,
+     "mae": 66.05237022006216,
+     "bias": 30.707120256984457,
+     "mean_true": 174.17014985138695
+    },
+    {
+     "half": "2025-H2",
+     "n": 78364,
+     "mae": 66.30037109266571,
+     "bias": 41.87728568812416,
+     "mean_true": 149.37987966413135
+    },
+    {
+     "half": "2026-H1",
+     "n": 88350,
+     "mae": 66.55056580872764,
+     "bias": 37.45629874344603,
+     "mean_true": 166.32543904923574
+    },
+    {
+     "half": "2026-H2",
+     "n": 55911,
+     "mae": 66.19783642243455,
+     "bias": 45.02292266944008,
+     "mean_true": 151.03918835291825
+    }
+   ],
+   "drift_by_scale": [
+    {
+     "rating_scale": "new",
+     "n": 80124,
+     "mae": 63.482056868867794,
+     "bias": 51.81314792598251
+    },
+    {
+     "rating_scale": "old",
+     "n": 205426,
+     "mae": 60.04967074633371,
+     "bias": 44.18315354831751
+    },
+    {
+     "rating_scale": "unknown",
+     "n": 9747,
+     "mae": 221.03722817855052,
+     "bias": -193.709354971155
+    }
+   ],
+   "shap_top": [
+    [
+     "year_of_construction",
+     77.77278281658681
+    ],
+    [
+     "groundfloorarea(sq_m)",
+     33.14351245500655
+    ],
+    [
+     "dwellingtypedescr",
+     16.01772154216945
+    ],
+    [
+     "countyname",
+     9.542528665110309
+    ],
+    [
+     "typeofrating",
+     4.7883793542765245
+    ],
+    [
+     "nostoreys",
+     3.20777952242165
+    ]
+   ]
+  },
+  "T1": {
+   "n_features": 16,
+   "rounds": 389,
+   "fit_seconds": 14.5,
+   "conformal": {
+    "0.8": {
+     "q": 81.15991018379484,
+     "width": 162.31982036758967,
+     "coverage_test": 0.7848674385449226,
+     "q_recent": 82.9792077544529,
+     "coverage_test_recent": 0.7923852934503229,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.569023569023569
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.6573816155988857
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.659499263622975
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.6639138240574506
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.67053998632946
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.6900230680507498
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.6914450496635693
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7262337662337662
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.7274685816876122
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.728617106314948
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.742326909350464
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.7466487935656837
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.747
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.7473441926345609
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7490568492259659
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.7541993281075028
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.7546976426375128
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7548311990686846
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.7578726382085375
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.7593052109181141
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7606330365974283
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.763196915776987
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.7646469704556835
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.7647058823529411
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.7684391080617495
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.7686782491251765
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.7704816157431382
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7707602339181286
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.7716561938958707
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.7754193769257104
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.7768683274021352
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7783558792924038
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.7785888077858881
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.781867145421903
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.7823529411764706
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.7827109673625404
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.7883211678832117
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.7924050632911392
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.8034223706176962
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8051842851356824
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.807594219325588
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.81061473844979
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8185019206145967
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.834071852205331
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.8355919824718007
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8390495404617798
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8470205506625407
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.856272838002436
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.8652519893899204
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.8775677896466721
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.8890670086566207
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9343225492580881
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.7397137745974955
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.7667040784924241
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.7698510632192155
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.7783061920545707
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.7845000772678102
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.7901447909302752
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.8946938775510204
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.8958628632175761
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "q": 117.36394242993327,
+     "width": 234.72788485986655,
+     "coverage_test": 0.8939542223591841,
+     "q_recent": 119.00407654350865,
+     "coverage_test_recent": 0.8971510039045436,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.7037037037037037
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.8050139275766016
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8176730486008836
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.8224927907721884
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.8257006151742994
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.8264129181084199
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8423698384201077
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.8446753246753247
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.8501070663811563
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8570915619389587
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.8650969168726421
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.868693770641157
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.8688665710186514
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.8698047070605909
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.8700723116398413
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8717026378896883
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.8724444444444445
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.8738067520372527
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8744389587073609
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.8788861854555285
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.8797449584816133
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.8806462248598748
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.8817193164163646
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8825622775800712
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.8838235294117647
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.8858002832861189
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.8869789428448647
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.8877116639863778
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.8887399463806971
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8901256732495512
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8914706715783508
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8928782797395937
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.8930817610062893
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.8933333333333333
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.8945409429280397
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.895432030820033
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.8956189356071743
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.8978163493840985
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8983394086674767
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.9048414023372288
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.9168093118794933
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.9229993275050438
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.9232643118148599
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.9244558258642765
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.926965836241175
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.9312154884450201
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.9328731254463223
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.9331806032836961
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9411140583554377
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.9457682826622843
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9624879769156781
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9798102651423012
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.8406380441264162
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.875135218667903
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.882932218859586
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.8830759761771149
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8842081097368497
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.9115282905244416
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9480864635010631
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9491156462585034
+       }
+      ]
+     }
+    }
+   },
+   "conformal_rolling": {
+    "0.8": {
+     "coverage_test": 0.7979288648377735,
+     "mean_width": 146.11123902962663,
+     "coverage_after_switch": 0.7948326212752149,
+     "worst_month": {
+      "ym": "2026-07",
+      "cov": 0.7821760035782176
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.5873015873015873
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.6506627393225332
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.6588868940754039
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.6768802228412256
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.6807928913192071
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.697520184544406
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.712592117910926
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.7230549607423269
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.731814548361311
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.7368043087971274
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7438961038961039
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.7506702412868632
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7610251073240536
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.7630074328187536
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.7641643059490085
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.7656484727090636
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.767
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.770527274797859
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.7735637342908438
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.7763004432003732
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.7781731909845789
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.7796269727403157
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7809099901088031
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.7813549832026876
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.7820615139050894
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7820721769499418
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.7850533807829182
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.7867168777815816
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.787674779906784
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7880701754385965
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.7921836228287841
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.7923763179237632
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.7924139958835636
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7945322107653013
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.8004402861860209
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8019333201814953
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8030520646319569
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8132615471805044
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.8147058823529412
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8185019206145967
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.8203512791141657
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8221952207371406
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.8247078464106845
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8499215422550997
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.8504422624360951
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.8542504601540664
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8545981115607395
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.8635809987819733
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.8758620689655172
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.8808545603944125
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9028534786790638
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9418632936025298
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.7658765652951699
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.771773753838207
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.7810923764231157
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.7816567404645101
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.8051344487209698
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.8071395456652758
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.905784904323175
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9126530612244897
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "coverage_test": 0.8983938204587246,
+     "mean_width": 219.2474099530923,
+     "coverage_after_switch": 0.8966794656860094,
+     "worst_month": {
+      "ym": "2026-03",
+      "cov": 0.8882591614606814
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.7397787397787398
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8150220913107511
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.8304853041695147
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.8307381776239908
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8348294434470377
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.8372591006423983
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.837872476770266
+       },
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.8454038997214485
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.8524675324675325
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8628366247755835
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.8667880837778067
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.8731707317073171
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.8738107160741112
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.8749572941578408
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8753366247755835
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.8780032656869606
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8780975219824141
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.8798888888888889
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8814946619217082
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.8816466552315609
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.8838183934807916
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.8845633955123007
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.8870396600566572
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.888451579492491
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.8887900355871886
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.8890537421694692
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.8894959788814537
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.8914209115281502
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.8917793964620188
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8964292759913198
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8965888689407541
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.8990196078431373
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.8994152046783626
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8996882969679796
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.9003234342840342
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.9015960374243258
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.9053751399776035
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.9100850546780073
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.9108767576509512
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.91110183639399
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.9226292365628209
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.9233355749831876
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.9250960307298336
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.9269183922046285
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.9286699667288809
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.9327987781596029
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.9353328572562088
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.9365328243234031
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.942481511914544
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9453580901856764
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9690605963449823
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9761615178788616
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.8598688133571855
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.8841331603977518
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8847246534852354
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.8871128328596514
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.8878071395456653
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.9152200665043333
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9512925170068027
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.9529145995747696
+       }
+      ]
+     }
+    }
+   },
+   "mae_by_type": [
+    {
+     "dwellingtypedescr": "Mid-floor apartment",
+     "n": 22576,
+     "mae": 31.13901958309295
+    },
+    {
+     "dwellingtypedescr": "Maisonette",
+     "n": 3675,
+     "mae": 31.953215828554477
+    },
+    {
+     "dwellingtypedescr": "Semi-detached house",
+     "n": 76386,
+     "mae": 49.178949422258704
+    },
+    {
+     "dwellingtypedescr": "End of terrace house",
+     "n": 20817,
+     "mae": 49.30316898600723
+    },
+    {
+     "dwellingtypedescr": "Mid-terrace house",
+     "n": 34847,
+     "mae": 52.173898913604305
+    },
+    {
+     "dwellingtypedescr": "Ground-floor apartment",
+     "n": 12942,
+     "mae": 52.26466231553408
+    },
+    {
+     "dwellingtypedescr": "Detached house",
+     "n": 110482,
+     "mae": 58.59192957213401
+    },
+    {
+     "dwellingtypedescr": "Top-floor apartment",
+     "n": 13416,
+     "mae": 62.32358416854504
+    },
+    {
+     "dwellingtypedescr": "Basement Dwelling",
+     "n": 154,
+     "mae": 104.95463446334637
+    },
+    {
+     "dwellingtypedescr": "Apartment",
+     "n": 2,
+     "mae": 110.80737775815389
+    }
+   ],
+   "mae_by_decade": [
+    {
+     "decade": 1760,
+     "n": 141,
+     "mae": 109.06847844435356
+    },
+    {
+     "decade": 1770,
+     "n": 25,
+     "mae": 69.80270464401548
+    },
+    {
+     "decade": 1780,
+     "n": 61,
+     "mae": 102.96798721510501
+    },
+    {
+     "decade": 1790,
+     "n": 50,
+     "mae": 110.95673306563744
+    },
+    {
+     "decade": 1800,
+     "n": 456,
+     "mae": 117.40442719583393
+    },
+    {
+     "decade": 1810,
+     "n": 62,
+     "mae": 109.14860512706343
+    },
+    {
+     "decade": 1820,
+     "n": 326,
+     "mae": 114.85973749987745
+    },
+    {
+     "decade": 1830,
+     "n": 283,
+     "mae": 127.20332272389088
+    },
+    {
+     "decade": 1840,
+     "n": 342,
+     "mae": 114.61762340267494
+    },
+    {
+     "decade": 1850,
+     "n": 954,
+     "mae": 121.33756203558308
+    },
+    {
+     "decade": 1860,
+     "n": 369,
+     "mae": 107.0865325815396
+    },
+    {
+     "decade": 1870,
+     "n": 431,
+     "mae": 107.23055105213602
+    },
+    {
+     "decade": 1880,
+     "n": 746,
+     "mae": 114.11888149747638
+    },
+    {
+     "decade": 1890,
+     "n": 3891,
+     "mae": 123.86350384838612
+    },
+    {
+     "decade": 1900,
+     "n": 9215,
+     "mae": 119.77141008150862
+    },
+    {
+     "decade": 1910,
+     "n": 2143,
+     "mae": 105.75487482270232
+    },
+    {
+     "decade": 1920,
+     "n": 4005,
+     "mae": 104.38699812993163
+    },
+    {
+     "decade": 1930,
+     "n": 7081,
+     "mae": 96.12004105627298
+    },
+    {
+     "decade": 1940,
+     "n": 6246,
+     "mae": 92.7440575884224
+    },
+    {
+     "decade": 1950,
+     "n": 12270,
+     "mae": 86.73984626591884
+    },
+    {
+     "decade": 1960,
+     "n": 13368,
+     "mae": 79.56737156965625
+    },
+    {
+     "decade": 1970,
+     "n": 32088,
+     "mae": 71.72679423489265
+    },
+    {
+     "decade": 1980,
+     "n": 23182,
+     "mae": 56.360676774032264
+    },
+    {
+     "decade": 1990,
+     "n": 36221,
+     "mae": 53.2038195752841
+    },
+    {
+     "decade": 2000,
+     "n": 73960,
+     "mae": 41.38743678920738
+    },
+    {
+     "decade": 2010,
+     "n": 10495,
+     "mae": 27.037910336122586
+    },
+    {
+     "decade": 2020,
+     "n": 56886,
+     "mae": 7.682228815154339
+    }
+   ],
+   "drift": [
+    {
+     "half": "2024-H1",
+     "n": 60323,
+     "mae": 49.17289611375606,
+     "bias": 25.825593443419997,
+     "mean_true": 162.97092717537285
+    },
+    {
+     "half": "2024-H2",
+     "n": 70372,
+     "mae": 50.79679433441697,
+     "bias": 26.545683102911337,
+     "mean_true": 159.50173165463542
+    },
+    {
+     "half": "2025-H1",
+     "n": 72672,
+     "mae": 51.85560075767025,
+     "bias": 21.19507921958592,
+     "mean_true": 174.17014985138695
+    },
+    {
+     "half": "2025-H2",
+     "n": 78364,
+     "mae": 50.72737911327783,
+     "bias": 29.757167724791223,
+     "mean_true": 149.37987966413135
+    },
+    {
+     "half": "2026-H1",
+     "n": 88350,
+     "mae": 52.635943082497285,
+     "bias": 27.51397976483814,
+     "mean_true": 166.32543904923574
+    },
+    {
+     "half": "2026-H2",
+     "n": 55911,
+     "mae": 54.18787463972835,
+     "bias": 35.56205762291761,
+     "mean_true": 151.03918835291825
+    }
+   ],
+   "drift_by_scale": [
+    {
+     "rating_scale": "new",
+     "n": 80124,
+     "mae": 51.619996006238374,
+     "bias": 38.65179415321412
+    },
+    {
+     "rating_scale": "old",
+     "n": 205426,
+     "mae": 47.351702758650006,
+     "bias": 30.049420476633962
+    },
+    {
+     "rating_scale": "unknown",
+     "n": 9747,
+     "mae": 160.09674099851696,
+     "bias": -100.39179244438698
+    }
+   ],
+   "shap_top": [
+    [
+     "year_of_construction",
+     61.318778478457055
+    ],
+    [
+     "groundfloorarea(sq_m)",
+     27.204967645501565
+    ],
+    [
+     "noofchimneys",
+     24.32872112414678
+    ],
+    [
+     "mainspaceheatingfuel",
+     13.877288514612458
+    ],
+    [
+     "dwellingtypedescr",
+     13.00742010280374
+    ],
+    [
+     "ventilationmethod",
+     9.507493747840693
+    ],
+    [
+     "mainwaterheatingfuel",
+     8.003231442465259
+    ],
+    [
+     "typeofrating",
+     5.8259998140449305
+    ],
+    [
+     "countyname",
+     4.960617522338418
+    ],
+    [
+     "undergroundheating",
+     3.336369104626491
+    ]
+   ]
+  },
+  "T2": {
+   "n_features": 156,
+   "rounds": 6961,
+   "fit_seconds": 381.0,
+   "conformal": {
+    "0.8": {
+     "q": 15.586501123849303,
+     "width": 31.173002247698605,
+     "coverage_test": 0.6833289874262184,
+     "q_recent": 15.879082338635822,
+     "coverage_test_recent": 0.6885373031219416,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.45403899721448465
+       },
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.4757094757094757
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.4918295418135213
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.5176470588235295
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.5269339813689753
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.5432133748937376
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.5936724565756824
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.605
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.6214589235127479
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.6244068801897983
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.6264935064935065
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.6299415204678362
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.6320645905420992
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.6350074023459743
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.6367869615832363
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.6397955819320804
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.642640541170982
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.646958660486236
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.65253024586965
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.6646202959052121
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.6655852933225196
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.670197486535009
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.671892497200448
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.671983428275505
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.672883787661406
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.6739576213260424
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.6905296229802513
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.6930361017952259
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.6942075860041165
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.6983842010771992
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.700355871886121
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.7044883303411131
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.7068794716565768
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.7074340527577938
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.7078464106844741
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.710455764075067
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.7110456553755523
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.7201168546620141
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.7202263276296953
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.7237247517973296
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.7335799148173056
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.7403605408112168
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.7429959977129789
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.7514318442153494
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.7527405602923264
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.7573196857890978
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.7584223500410846
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.7603398525168323
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.7908636688079943
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.7916133162612036
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.8448275862068966
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.8523473607394795
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.5621645796064401
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.6087158089939732
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.6342209590702558
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.7146084337349398
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.7332888225591077
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.7361035383246765
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.7512129509535476
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.758639455782313
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "q": 24.847327356649316,
+     "width": 49.69465471329863,
+     "coverage_test": 0.800465294263064,
+     "q_recent": 25.110574496827184,
+     "coverage_test_recent": 0.8024971469401991,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.5905292479108635
+       },
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.6108706108706109
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.6449855815443768
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.6818627450980392
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.7004817228676679
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.7249793217535153
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7361038961038961
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.7383333333333333
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.7462930011862396
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.7511534025374856
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.75407223796034
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7607017543859649
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7622815694032311
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7628417368271687
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7648428405122235
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.7658035922556566
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.7721216262384695
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.7732211922156056
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7736438142318199
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.7818329278183292
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.7905308464849354
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.7906784049715173
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.792818671454219
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.7961926091825308
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.80279632721202
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8047792628594572
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8052870388636812
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.8074095854160541
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8110412926391383
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.8113465481886535
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8179533213644524
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.8202331447269753
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8220640569395018
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.8225646670335718
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.822932727420271
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8345323741007195
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.8355032548823235
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.8364611260053619
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8425240977359336
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.8507360492981856
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8527827648114902
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8536082474226804
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.858608528374479
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.8629247804505537
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8631278267079266
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.866781017724414
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.8684531059683313
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.887937187723055
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.8907148726376335
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8911651728553137
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9172413793103448
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9221600583799562
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.6791890280262374
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.7145727090094267
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.7642692927354682
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.8047484053862509
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.8361904761904762
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.8397873955960516
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8600166441874479
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.8709228034779267
+       }
+      ]
+     }
+    }
+   },
+   "conformal_rolling": {
+    "0.8": {
+     "coverage_test": 0.7900114122392032,
+     "mean_width": 41.75144626404181,
+     "coverage_after_switch": 0.7811097290573793,
+     "worst_month": {
+      "ym": "2026-07",
+      "cov": 0.7617689813261769
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.5682451253481894
+       },
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.594035594035594
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.6010530579181855
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.6109379427599887
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.6199935917975008
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.671078431372549
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.7200165425971877
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.7332222222222222
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.7332756632064591
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.7408444133426638
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.744157223796034
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.7490058479532163
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.7490909090909091
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.751779359430605
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.7581141100102494
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.7625145518044237
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.7644246620507749
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.7687068394664649
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.7687396402480201
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.7688304930401977
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.7817711030554118
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.7845601436265709
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.7863941769316909
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.7867145421903052
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.787661406025825
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.794449081803005
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.7962364010585122
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.7996755879967559
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.8045112781954887
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.8056815940027618
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.8064407540394973
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.8078150798018712
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.8170291090053855
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.8190348525469169
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.8205435651478817
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.8244867300951427
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.8252049014038789
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.8316725978647687
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.8337522441651706
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.8397643593519882
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.8424971363115693
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.84423142759329
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.8442831071966992
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.8459986550100874
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.846104520679705
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.8507718696397941
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.8696711327649208
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.8751027115858668
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.8790012804097311
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.8815132048536759
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.8929700802724398
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9010610079575597
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.6343172331544424
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.6763251429454489
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.764477471443312
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.7808734939759037
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.8315646258503402
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.8358076087241118
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.8390679255029128
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.8507950232982658
+       }
+      ]
+     }
+    },
+    "0.9": {
+     "coverage_test": 0.8940050186761125,
+     "mean_width": 64.05806506919423,
+     "coverage_after_switch": 0.8929884808825915,
+     "worst_month": {
+      "ym": "2025-10",
+      "cov": 0.8624957029907184
+     },
+     "rows_without_history": 0,
+     "by_group": {
+      "countyname": [
+       {
+        "countyname": "Dublin 2",
+        "n": 718,
+        "coverage": 0.724233983286908
+       },
+       {
+        "countyname": "Dublin 6",
+        "n": 2079,
+        "coverage": 0.7344877344877345
+       },
+       {
+        "countyname": "Dublin 8",
+        "n": 3121,
+        "coverage": 0.7709067606536366
+       },
+       {
+        "countyname": "Dublin 1",
+        "n": 2040,
+        "coverage": 0.7852941176470588
+       },
+       {
+        "countyname": "Dublin 4",
+        "n": 3529,
+        "coverage": 0.8036270898271465
+       },
+       {
+        "countyname": "Dublin 7",
+        "n": 3468,
+        "coverage": 0.8408304498269896
+       },
+       {
+        "countyname": "Co. Leitrim",
+        "n": 1925,
+        "coverage": 0.8451948051948052
+       },
+       {
+        "countyname": "Co. Tipperary",
+        "n": 9000,
+        "coverage": 0.8473333333333334
+       },
+       {
+        "countyname": "Co. Offaly",
+        "n": 4287,
+        "coverage": 0.8626078843013762
+       },
+       {
+        "countyname": "Galway City",
+        "n": 4836,
+        "coverage": 0.8651778329197684
+       },
+       {
+        "countyname": "Co. Clare",
+        "n": 6744,
+        "coverage": 0.8704033214709371
+       },
+       {
+        "countyname": "Co. Kerry",
+        "n": 8781,
+        "coverage": 0.8719963557681357
+       },
+       {
+        "countyname": "Co. Mayo",
+        "n": 7687,
+        "coverage": 0.8729023025887863
+       },
+       {
+        "countyname": "Co. Waterford",
+        "n": 4275,
+        "coverage": 0.8741520467836257
+       },
+       {
+        "countyname": "Co. Cork",
+        "n": 32578,
+        "coverage": 0.8745165449076063
+       },
+       {
+        "countyname": "Co. Limerick",
+        "n": 6066,
+        "coverage": 0.8765248928453676
+       },
+       {
+        "countyname": "Co. Galway",
+        "n": 10571,
+        "coverage": 0.8797653958944281
+       },
+       {
+        "countyname": "Limerick City",
+        "n": 5648,
+        "coverage": 0.8845609065155807
+       },
+       {
+        "countyname": "Co. Sligo",
+        "n": 4295,
+        "coverage": 0.8852153667054715
+       },
+       {
+        "countyname": "Co. Cavan",
+        "n": 3699,
+        "coverage": 0.8859151121924844
+       },
+       {
+        "countyname": "Co. Wexford",
+        "n": 9655,
+        "coverage": 0.8865872604867944
+       },
+       {
+        "countyname": "Co. Longford",
+        "n": 2469,
+        "coverage": 0.8869987849331713
+       },
+       {
+        "countyname": "Co. Laois",
+        "n": 4792,
+        "coverage": 0.8873121869782972
+       },
+       {
+        "countyname": "Waterford City",
+        "n": 3572,
+        "coverage": 0.8874580067189249
+       },
+       {
+        "countyname": "Co. Westmeath",
+        "n": 5570,
+        "coverage": 0.8908438061041293
+       },
+       {
+        "countyname": "Co. Roscommon",
+        "n": 3485,
+        "coverage": 0.8935437589670014
+       },
+       {
+        "countyname": "Dublin 3",
+        "n": 2785,
+        "coverage": 0.8937163375224416
+       },
+       {
+        "countyname": "Co. Donegal",
+        "n": 8912,
+        "coverage": 0.901032315978456
+       },
+       {
+        "countyname": "Co. Carlow",
+        "n": 3401,
+        "coverage": 0.9020876212878565
+       },
+       {
+        "countyname": "Co. Wicklow",
+        "n": 9085,
+        "coverage": 0.9036873968079252
+       },
+       {
+        "countyname": "Co. Kilkenny",
+        "n": 5069,
+        "coverage": 0.9037285460643125
+       },
+       {
+        "countyname": "Dublin 9",
+        "n": 3994,
+        "coverage": 0.9038557836755132
+       },
+       {
+        "countyname": "Dublin 6W",
+        "n": 1463,
+        "coverage": 0.9049897470950102
+       },
+       {
+        "countyname": "Co. Kildare",
+        "n": 14669,
+        "coverage": 0.9157406776194696
+       },
+       {
+        "countyname": "Dublin 20",
+        "n": 746,
+        "coverage": 0.9182305630026809
+       },
+       {
+        "countyname": "Co. Meath",
+        "n": 12323,
+        "coverage": 0.9198247180069788
+       },
+       {
+        "countyname": "Co. Monaghan",
+        "n": 2810,
+        "coverage": 0.9202846975088967
+       },
+       {
+        "countyname": "Cork City",
+        "n": 821,
+        "coverage": 0.9208282582216809
+       },
+       {
+        "countyname": "Dublin 24",
+        "n": 5238,
+        "coverage": 0.9253531882397862
+       },
+       {
+        "countyname": "Co. Louth",
+        "n": 8922,
+        "coverage": 0.9303967720242098
+       },
+       {
+        "countyname": "Co. Dublin",
+        "n": 25206,
+        "coverage": 0.9307704514798064
+       },
+       {
+        "countyname": "Dublin 14",
+        "n": 2502,
+        "coverage": 0.9308553157474021
+       },
+       {
+        "countyname": "Dublin 11",
+        "n": 3498,
+        "coverage": 0.9313893653516295
+       },
+       {
+        "countyname": "Dublin 12",
+        "n": 3395,
+        "coverage": 0.9328424153166421
+       },
+       {
+        "countyname": "Dublin 5",
+        "n": 2785,
+        "coverage": 0.9350089766606823
+       },
+       {
+        "countyname": "Dublin 15",
+        "n": 6238,
+        "coverage": 0.9352356524527092
+       },
+       {
+        "countyname": "Dublin 16",
+        "n": 2921,
+        "coverage": 0.937007874015748
+       },
+       {
+        "countyname": "Dublin 17",
+        "n": 1217,
+        "coverage": 0.9408381265406738
+       },
+       {
+        "countyname": "Dublin 10",
+        "n": 1401,
+        "coverage": 0.9421841541755889
+       },
+       {
+        "countyname": "Dublin 22",
+        "n": 3770,
+        "coverage": 0.9535809018567639
+       },
+       {
+        "countyname": "Dublin 13",
+        "n": 3124,
+        "coverage": 0.9535851472471191
+       },
+       {
+        "countyname": "Dublin 18",
+        "n": 4111,
+        "coverage": 0.9647287764534177
+       }
+      ],
+      "dwellingtypedescr": [
+       {
+        "dwellingtypedescr": "Top-floor apartment",
+        "n": 13416,
+        "coverage": 0.7769827072152653
+       },
+       {
+        "dwellingtypedescr": "Ground-floor apartment",
+        "n": 12942,
+        "coverage": 0.7990264255910987
+       },
+       {
+        "dwellingtypedescr": "Mid-floor apartment",
+        "n": 22576,
+        "coverage": 0.8835046066619419
+       },
+       {
+        "dwellingtypedescr": "Detached house",
+        "n": 110482,
+        "coverage": 0.8874929852826705
+       },
+       {
+        "dwellingtypedescr": "Maisonette",
+        "n": 3675,
+        "coverage": 0.9104761904761904
+       },
+       {
+        "dwellingtypedescr": "Mid-terrace house",
+        "n": 34847,
+        "coverage": 0.9190748127528912
+       },
+       {
+        "dwellingtypedescr": "Semi-detached house",
+        "n": 76386,
+        "coverage": 0.9217003115754195
+       },
+       {
+        "dwellingtypedescr": "End of terrace house",
+        "n": 20817,
+        "coverage": 0.9297689388480569
+       }
+      ]
+     }
+    }
+   },
+   "mae_by_type": [
+    {
+     "dwellingtypedescr": "End of terrace house",
+     "n": 20817,
+     "mae": 12.848570491486923
+    },
+    {
+     "dwellingtypedescr": "Maisonette",
+     "n": 3675,
+     "mae": 13.17759400107771
+    },
+    {
+     "dwellingtypedescr": "Mid-terrace house",
+     "n": 34847,
+     "mae": 13.642545329265717
+    },
+    {
+     "dwellingtypedescr": "Semi-detached house",
+     "n": 76386,
+     "mae": 14.230756473322568
+    },
+    {
+     "dwellingtypedescr": "Mid-floor apartment",
+     "n": 22576,
+     "mae": 15.127678964292771
+    },
+    {
+     "dwellingtypedescr": "Detached house",
+     "n": 110482,
+     "mae": 18.369983025288587
+    },
+    {
+     "dwellingtypedescr": "Ground-floor apartment",
+     "n": 12942,
+     "mae": 21.612441109274897
+    },
+    {
+     "dwellingtypedescr": "Top-floor apartment",
+     "n": 13416,
+     "mae": 23.677481988863867
+    },
+    {
+     "dwellingtypedescr": "Basement Dwelling",
+     "n": 154,
+     "mae": 32.46016398468294
+    },
+    {
+     "dwellingtypedescr": "Apartment",
+     "n": 2,
+     "mae": 33.39453910196025
+    }
+   ],
+   "mae_by_decade": [
+    {
+     "decade": 1760,
+     "n": 141,
+     "mae": 25.947866458655547
+    },
+    {
+     "decade": 1770,
+     "n": 25,
+     "mae": 22.594247619029503
+    },
+    {
+     "decade": 1780,
+     "n": 61,
+     "mae": 35.20557013260522
+    },
+    {
+     "decade": 1790,
+     "n": 50,
+     "mae": 39.574932024619166
+    },
+    {
+     "decade": 1800,
+     "n": 456,
+     "mae": 29.38772072888562
+    },
+    {
+     "decade": 1810,
+     "n": 62,
+     "mae": 29.208235411305182
+    },
+    {
+     "decade": 1820,
+     "n": 326,
+     "mae": 32.31276900362248
+    },
+    {
+     "decade": 1830,
+     "n": 283,
+     "mae": 31.676145954917153
+    },
+    {
+     "decade": 1840,
+     "n": 342,
+     "mae": 29.743759767595893
+    },
+    {
+     "decade": 1850,
+     "n": 954,
+     "mae": 33.970888360410825
+    },
+    {
+     "decade": 1860,
+     "n": 369,
+     "mae": 29.357726862325617
+    },
+    {
+     "decade": 1870,
+     "n": 431,
+     "mae": 26.127094639094793
+    },
+    {
+     "decade": 1880,
+     "n": 746,
+     "mae": 28.368484338241938
+    },
+    {
+     "decade": 1890,
+     "n": 3891,
+     "mae": 31.3120615223201
+    },
+    {
+     "decade": 1900,
+     "n": 9215,
+     "mae": 30.21505836591004
+    },
+    {
+     "decade": 1910,
+     "n": 2143,
+     "mae": 25.176389972380363
+    },
+    {
+     "decade": 1920,
+     "n": 4005,
+     "mae": 24.378542098085674
+    },
+    {
+     "decade": 1930,
+     "n": 7081,
+     "mae": 20.183891792077205
+    },
+    {
+     "decade": 1940,
+     "n": 6246,
+     "mae": 19.496177316647348
+    },
+    {
+     "decade": 1950,
+     "n": 12270,
+     "mae": 17.654667602699572
+    },
+    {
+     "decade": 1960,
+     "n": 13368,
+     "mae": 17.232898506834257
+    },
+    {
+     "decade": 1970,
+     "n": 32088,
+     "mae": 16.512331502160656
+    },
+    {
+     "decade": 1980,
+     "n": 23182,
+     "mae": 17.516572494349482
+    },
+    {
+     "decade": 1990,
+     "n": 36221,
+     "mae": 19.369317634914516
+    },
+    {
+     "decade": 2000,
+     "n": 73960,
+     "mae": 16.888003714561947
+    },
+    {
+     "decade": 2010,
+     "n": 10495,
+     "mae": 19.883973474576063
+    },
+    {
+     "decade": 2020,
+     "n": 56886,
+     "mae": 6.401962845932379
+    }
+   ],
+   "drift": [
+    {
+     "half": "2024-H1",
+     "n": 60323,
+     "mae": 10.450610573499395,
+     "bias": 5.55115091099161,
+     "mean_true": 162.97092717537285
+    },
+    {
+     "half": "2024-H2",
+     "n": 70372,
+     "mae": 10.837551377475922,
+     "bias": 6.114104063685658,
+     "mean_true": 159.50173165463542
+    },
+    {
+     "half": "2025-H1",
+     "n": 72672,
+     "mae": 11.42377973579458,
+     "bias": 6.2424559383559135,
+     "mean_true": 174.17014985138695
+    },
+    {
+     "half": "2025-H2",
+     "n": 78364,
+     "mae": 11.925311958839433,
+     "bias": 7.055249386918554,
+     "mean_true": 149.37987966413135
+    },
+    {
+     "half": "2026-H1",
+     "n": 88350,
+     "mae": 16.843204882764276,
+     "bias": 13.096963390904996,
+     "mean_true": 166.32543904923574
+    },
+    {
+     "half": "2026-H2",
+     "n": 55911,
+     "mae": 28.599620515989457,
+     "bias": 27.135883085429814,
+     "mean_true": 151.03918835291825
+    }
+   ],
+   "drift_by_scale": [
+    {
+     "rating_scale": "new",
+     "n": 80124,
+     "mae": 27.589756536311505,
+     "bias": 26.28580092464012
+    },
+    {
+     "rating_scale": "old",
+     "n": 205426,
+     "mae": 10.923282482261072,
+     "bias": 6.303564753537059
+    },
+    {
+     "rating_scale": "unknown",
+     "n": 9747,
+     "mae": 40.76194946624425,
+     "bias": 28.706349578191695
+    }
+   ],
+   "shap_top": [
+    [
+     "uvaluewall",
+     35.57965952716427
+    ],
+    [
+     "groundfloorarea(sq_m)",
+     31.07847869229847
+    ],
+    [
+     "hsmainsystemefficiency",
+     20.471330872273885
+    ],
+    [
+     "uvaluewindow",
+     18.559881421282647
+    ],
+    [
+     "uvalueroof",
+     16.20885177452427
+    ],
+    [
+     "wallarea",
+     14.84446134458182
+    ],
+    [
+     "mainspaceheatingfuel",
+     13.06145954081432
+    ],
+    [
+     "firstenergytype_description",
+     9.130033931138954
+    ],
+    [
+     "uvaluefloor",
+     8.516226281982147
+    ],
+    [
+     "heatsystemcontrolcat",
+     8.467577866952103
+    ]
+   ]
+  }
+ },
+ "n": {
+  "train": 977165,
+  "val": 130695,
+  "test": 295297,
+  "test_all": 297203
+ }
+}
