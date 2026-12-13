@@ -5,13 +5,14 @@ Run: uv run uvicorn api.main:app --port 8000   (models from $BER_MODEL_DIR or ./
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -23,8 +24,11 @@ from api.schemas import (
     ModelOut,
     PredictRequest,
     PredictResponse,
+    UpgradeOut,
+    WhatIfResponse,
 )
 from ber.serving import InputError, ModelBundle
+from ber.whatif import TYPE_GROUPS, era_of, lookup
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_DIR = ROOT / "models"
@@ -63,6 +67,8 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.bundle = ModelBundle.load(directory)  # fail fast if models are missing
+        table = directory / "whatif.json"  # optional: the API works without it
+        app.state.whatif = json.loads(table.read_text(encoding="utf-8")) if table.exists() else None
         yield
 
     app = FastAPI(
@@ -161,6 +167,43 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
                 git_sha=info.git_sha,
                 data_hash=info.data_hash,
             ),
+        )
+
+    @app.get("/whatif", response_model=WhatIfResponse)
+    def whatif(
+        request: Request,
+        dwelling_type: str = Query(max_length=64),
+        year_built: int = Query(ge=1700, le=2100),
+    ) -> WhatIfResponse:
+        """Typical model-estimated change from common upgrades for homes of this type and
+        era (Phase 4, D-023, D-024). Associational, not causal."""
+        table: dict[str, Any] | None = request.app.state.whatif
+        if table is None:
+            raise HTTPException(status_code=404, detail="what-if table not available")
+        if dwelling_type not in TYPE_GROUPS:
+            raise HTTPException(
+                status_code=422, detail=f"dwelling_type: {dwelling_type!r} is not known"
+            )
+        labels: dict[str, str] = table["scenarios"]
+        cells = lookup(table, dwelling_type, year_built)
+        return WhatIfResponse(
+            disclaimer=table["disclaimer"],
+            basis=table["basis"],
+            type_group=TYPE_GROUPS[dwelling_type],
+            era=era_of(year_built),
+            upgrades=[
+                UpgradeOut(
+                    scenario=c["scenario"],
+                    label=labels.get(c["scenario"], c["scenario"]),
+                    homes=c["n"],
+                    median_change=c["median_change"],
+                    p10_change=c["p10_change"],
+                    p90_change=c["p90_change"],
+                    share_reaching_b2=c["share_reaching_b2"],
+                    thin_support=c["thin_support"],
+                )
+                for c in cells
+            ],
         )
 
     app.mount("/", StaticFiles(directory=UI_DIR, html=True), name="ui")

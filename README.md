@@ -30,6 +30,8 @@ curl -s -X POST localhost:8000/predict -H 'Content-Type: application/json' \
 
 The answer gives the estimated rating in kWh/m2/yr, 80% and 90% ranges, the probability of each band on the new A0-G scale, notes on what the estimate cannot tell, and how accurate the model was on recent certificates. `GET /options` lists accepted values; `GET /health` reports the loaded models. It is an estimate, not a BER certificate.
 
+What could upgrades do? `GET /whatif?dwelling_type=Semi-detached%20house&year_built=1975` returns the typical change the surveyor-level model estimates for wall insulation, attic insulation, new windows, a heat pump and all four together, for homes of that type and era (`reports/04_whatif.md`). These are associational estimates, not causal effects or a quote.
+
 ## Data and attribution
 
 Data: SEAI National BER Research Tool, via the `FionnHughes/irish-building-energy-ratings` mirror, licensed CC BY 4.0. Contains data from the Sustainable Energy Authority of Ireland (SEAI). Data files are not stored in this repository; `data/SNAPSHOT.md` records the exact revision and file hash used.

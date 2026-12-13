@@ -26,3 +26,6 @@ summary { cursor: pointer; margin-bottom: .5rem; }
 .probs li.top { font-weight: 700; }
 .probs .pct { text-align: right; font-variant-numeric: tabular-nums; }
 .notes { padding-left: 1.2rem; }
+table.whatif { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+table.whatif th, table.whatif td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #ddd; }
+table.whatif tr.thin td { color: #777; font-style: italic; }

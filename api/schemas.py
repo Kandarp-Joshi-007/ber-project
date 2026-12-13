@@ -140,3 +140,22 @@ class Health(BaseModel):
     status: Literal["ok"]
     tiers: list[str]
     versions: dict[str, str]
+
+
+class UpgradeOut(BaseModel):
+    scenario: str
+    label: str
+    homes: int = Field(description="eligible 2025-26 certificates of this type and era")
+    median_change: float = Field(description="kWh/m2/yr; negative is better")
+    p10_change: float = Field(description="10th percentile across homes, not one home's range")
+    p90_change: float
+    share_reaching_b2: float = Field(description="share of homes at or below 125 kWh/m2/yr after")
+    thin_support: bool = Field(description="few training homes were in the upgraded state")
+
+
+class WhatIfResponse(BaseModel):
+    disclaimer: str
+    basis: str
+    type_group: str
+    era: str
+    upgrades: list[UpgradeOut]

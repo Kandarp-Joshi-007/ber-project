@@ -7,6 +7,7 @@ data: no certificate rows are stored here.
 |---|---|
 | `T0.txt` | LightGBM, public facts (6 features) |
 | `T1.txt` | LightGBM, public facts + homeowner details (16 features) |
+| `whatif.json` | what-if table (Phase 4): typical change per upgrade by dwelling type and era, from the surveyor model (T2); summary numbers only. Optional: the API runs without it |
 | `<tier>_meta.json` | columns, training categories and numeric ranges (inputs outside them are refused), serving calibration bins, Phase 3 test metrics, and `recent_check` |
 
 Trained on certificates up to 31 Dec 2023, early-stopped on 2024 (D-017, D-019); test MAE on
@@ -26,6 +27,7 @@ uv run python -m ber.clean
 uv run python -m ber.train --tiers T0 T1 --bootstrap 0 --out-dir /tmp/reports  # ~3 min
 uv run python -m ber.export          # copies T0/T1 here
 uv run python -m ber.serving_check   # writes reports/05_serving.md and recent_check
+uv run python -m ber.whatif          # trains T2 if needed (~20 min), writes whatif.json + reports/04_whatif.md
 ```
 
 Contains data from the Sustainable Energy Authority of Ireland (SEAI), CC BY 4.0, via the

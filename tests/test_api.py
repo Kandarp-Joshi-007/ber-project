@@ -146,3 +146,44 @@ def test_nan_is_rejected(client: TestClient) -> None:
 def test_oversized_body_is_413(client: TestClient) -> None:
     r = client.post("/predict", json={**T0_BODY, "padding": "x" * 20_000})
     assert r.status_code == 413
+
+
+def test_whatif_returns_upgrades_for_the_home(client: TestClient) -> None:
+    r = client.get("/whatif", params={"dwelling_type": "End of terrace house", "year_built": 1980})
+    assert r.status_code == 200
+    body = r.json()
+    assert "not causal" in body["disclaimer"]
+    assert body["type_group"] == "Semi-d / end terrace"
+    assert body["era"] == "1971-1990"
+    got = {u["scenario"]: u for u in body["upgrades"]}
+    assert got["wall"]["label"] == "Wall insulation"
+    assert got["wall"]["median_change"] == -40.0
+    assert got["heat_pump"]["thin_support"] is True
+
+
+def test_whatif_with_no_matching_cells_is_empty(client: TestClient) -> None:
+    r = client.get("/whatif", params={"dwelling_type": "Detached house", "year_built": 1850})
+    assert r.status_code == 200
+    assert r.json()["upgrades"] == []
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"dwelling_type": "Castle", "year_built": 1980},
+        {"dwelling_type": "Detached house", "year_built": 1200},
+        {"dwelling_type": "Detached house"},
+    ],
+)
+def test_whatif_bad_input_is_422(client: TestClient, params: dict[str, Any]) -> None:
+    assert client.get("/whatif", params=params).status_code == 422
+
+
+def test_whatif_absent_table_is_404(tmp_path: Path) -> None:
+    from serving_fixtures import write_bundle
+
+    d = write_bundle(tmp_path / "m", whatif=False)
+    with TestClient(create_app(model_dir=d)) as c:
+        assert c.get("/health").status_code == 200
+        r = c.get("/whatif", params={"dwelling_type": "Detached house", "year_built": 1980})
+        assert r.status_code == 404
