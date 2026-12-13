@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate your home's BER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Estimate your home's BER</h1>
+  <p class="lede">Tell us 5 things about your home and we'll estimate its Building Energy Rating
+    on the new A0 to G scale, with an honest range. This is an estimate from similar homes in the
+    SEAI register, not a BER certificate.</p>
+
+  <form id="home" novalidate>
+    <fieldset>
+      <legend>Tell us 5 things about your home</legend>
+      <label>County or Dublin district <select name="county" required></select></label>
+      <label>Type of home <select name="dwelling_type" required></select></label>
+      <label>Year built <input name="year_built" type="number" inputmode="numeric" required value="1985"></label>
+      <label>Floor area (m²) <input name="floor_area_m2" type="number" step="any" inputmode="decimal" required value="110"></label>
+      <label>Storeys <input name="storeys" type="number" inputmode="numeric" required value="2"></label>
+      <label class="check"><input name="new_build" type="checkbox"> It's a new build</label>
+    </fieldset>
+
+    <details id="more">
+      <summary>I know more about my home (better estimate)</summary>
+      <fieldset>
+        <legend>What a homeowner knows</legend>
+        <label>Main heating fuel <select name="main_space_heating_fuel"></select></label>
+        <label>Hot water fuel <select name="main_water_heating_fuel"></select></label>
+        <label>Chimneys <input name="chimneys" type="number" min="0" value="0"></label>
+        <label>Open fireplaces or flues <input name="open_flues" type="number" min="0" value="0"></label>
+        <label>Ventilation <select name="ventilation"></select></label>
+        <label>Walls built from <select name="structure_type"></select></label>
+        <label>Solar PV panels (0 if none) <input name="pv_panels" type="number" min="0" value="0"></label>
+        <label class="check"><input name="underfloor_heating" type="checkbox"> Underfloor heating</label>
+        <label class="check"><input name="solar_hot_water" type="checkbox"> Solar hot-water panels</label>
+        <label class="check"><input name="pv_battery" type="checkbox"> Home battery</label>
+      </fieldset>
+    </details>
+
+    <button type="submit">Estimate my BER</button>
+  </form>
+
+  <p id="error" role="alert" hidden></p>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2>Your estimate</h2>
+    <p class="hero"><span id="band" class="band"></span>
+      <span><strong id="rating"></strong> kWh/m²/yr</span></p>
+    <p id="range"></p>
+    <h3>How likely is each band?</h3>
+    <ol id="probs" class="probs"></ol>
+    <ul id="notes" class="notes"></ul>
+    <p id="model" class="small"></p>
+  </section>
+</main>
+<footer class="small">Contains data from the Sustainable Energy Authority of Ireland (SEAI), CC BY 4.0.
+  <a href="docs">API docs</a></footer>
+<script src="app.js"></script>
+</body>
+</html>

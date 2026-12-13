@@ -7,6 +7,7 @@ test are exchangeable; the time split tests exactly that (drift, RQ4).
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import numpy as np
 import polars as pl
@@ -68,3 +69,48 @@ def rolling_mondrian(
             )
         )
     return pl.concat(parts)
+
+
+def binned_calibration(
+    pred: ArrayLike,
+    resid: ArrayLike,
+    levels: tuple[float, ...],
+    n_bins: int = 10,
+    grid: int = 101,
+    min_rows: int = 500,
+) -> list[dict[str, Any]]:
+    """Mondrian conformal by predicted rating, for serving (D-022).
+
+    Calibration rows are split into equal-count bins of the prediction. Each bin keeps its
+    median residual (`shift`, the bias correction), the conformal quantile of residuals
+    around that median per level (`q`), and `grid` residual quantiles for band
+    probabilities. The last bin's `upper` is inf. Fewer bins are used when a bin would
+    hold fewer than `min_rows` rows.
+    """
+    p = np.asarray(pred, dtype=float)
+    r = np.asarray(resid, dtype=float)
+    k = max(1, min(n_bins, p.size // min_rows))
+    edges = np.quantile(p, np.linspace(0, 1, k + 1))[1:-1]
+    which = np.searchsorted(edges, p, side="left")
+    bins: list[dict[str, Any]] = []
+    for i in range(k):
+        rb = r[which == i]
+        shift = float(np.median(rb))
+        bins.append(
+            {
+                "upper": float(edges[i]) if i < k - 1 else math.inf,
+                "n": int(rb.size),
+                "shift": shift,
+                "q": {str(lvl): conformal_quantile(np.abs(rb - shift), lvl) for lvl in levels},
+                "residual_quantiles": [float(v) for v in np.quantile(rb, np.linspace(0, 1, grid))],
+            }
+        )
+    return bins
+
+
+def binned_lookup(bins: list[dict[str, Any]], pred: float) -> dict[str, Any]:
+    """The calibration bin a prediction falls in (bins are (lower, upper])."""
+    for b in bins:
+        if pred <= b["upper"]:
+            return b
+    return bins[-1]

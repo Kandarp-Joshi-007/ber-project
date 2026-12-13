@@ -1,0 +1,32 @@
+# Served models
+
+The API (`api/main.py`) loads these files at start-up. They are small trained models, not
+data: no certificate rows are stored here.
+
+| File | What |
+|---|---|
+| `T0.txt` | LightGBM, public facts (6 features) |
+| `T1.txt` | LightGBM, public facts + homeowner details (16 features) |
+| `<tier>_meta.json` | columns, training categories and numeric ranges (inputs outside them are refused), serving calibration bins, Phase 3 test metrics, and `recent_check` |
+
+Trained on certificates up to 31 Dec 2023, early-stopped on 2024 (D-017, D-019); test MAE on
+2025-26 certificates of unseen homes: T0 66.3, T1 52.2 kWh/m2/yr (`reports/03_models.md`).
+The surveyor tier (T2) is not served: a surveyor has the full DEAP inputs.
+
+Calibration (D-020, D-022): the latest 3 months of new-scale certificates, split into ten bins
+by predicted rating. Each bin shifts the estimate by its median residual (new DEAP 4.3
+certificates rate the same home lower, by more for worse homes; D-018) and sets its own
+interval width. `reports/05_serving.md` checks this on a later month.
+
+## Rebuild
+
+```bash
+uv run python -m ber.pull --revision 33a9fb690a749b9ae4a46ea0eb42cf6d3d06e342
+uv run python -m ber.clean
+uv run python -m ber.train --tiers T0 T1 --bootstrap 0 --out-dir /tmp/reports  # ~3 min
+uv run python -m ber.export          # copies T0/T1 here
+uv run python -m ber.serving_check   # writes reports/05_serving.md and recent_check
+```
+
+Contains data from the Sustainable Energy Authority of Ireland (SEAI), CC BY 4.0, via the
+`FionnHughes/irish-building-energy-ratings` mirror (revision in `data/SNAPSHOT.md`).

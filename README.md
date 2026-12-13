@@ -2,14 +2,33 @@
 
 This project asks how well an Irish home's Building Energy Rating (BER) can be predicted from information that is cheaper to get than a paid BER survey: first from public facts such as a property listing, then from what a homeowner knows, then from a full survey. It measures what each extra layer of information is worth, tests whether predictions hold up on recent certificates, and puts honest uncertainty ranges on every estimate, including on the new A0 to G scale introduced on 24 May 2026.
 
-Status: Phase 0 (setup). See `PROJECT_BRIEF.md` for scope and `docs/DECISIONS.md` for decisions.
+Status: Phases 0-3 done; the estimate service (API, Docker, web page) is in review. See `PROJECT_BRIEF.md` for scope and `docs/DECISIONS.md` for decisions.
 
 ## Quick start
 
+Try the estimator (needs Docker):
+
+```bash
+docker compose up --build
+# open http://localhost:8000 for the form, http://localhost:8000/docs for the API
+```
+
+Or without Docker:
+
 ```bash
 uv sync
+uv run uvicorn api.main:app --port 8000
 uv run pytest
 ```
+
+Example request:
+
+```bash
+curl -s -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+  -d '{"tier":"T0","county":"Co. Cork","dwelling_type":"Semi-detached house","year_built":1975,"floor_area_m2":110,"storeys":2}'
+```
+
+The answer gives the estimated rating in kWh/m2/yr, 80% and 90% ranges, the probability of each band on the new A0-G scale, notes on what the estimate cannot tell, and how accurate the model was on recent certificates. `GET /options` lists accepted values; `GET /health` reports the loaded models. It is an estimate, not a BER certificate.
 
 ## Data and attribution
 
