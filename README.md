@@ -2,7 +2,20 @@
 
 This project asks how well an Irish home's Building Energy Rating (BER) can be predicted from information that is cheaper to get than a paid BER survey: first from public facts such as a property listing, then from what a homeowner knows, then from a full survey. It measures what each extra layer of information is worth, tests whether predictions hold up on recent certificates, and puts honest uncertainty ranges on every estimate, including on the new A0 to G scale introduced on 24 May 2026.
 
-Status: Phases 0-3 done; the estimate service (API, Docker, web page) is in review. See `PROJECT_BRIEF.md` for scope and `docs/DECISIONS.md` for decisions.
+## What we found
+
+| What you know about the home | Average error on 2025-26 certificates (kWh/m2/yr) | Within one band on the new A0-G scale |
+|---|---|---|
+| Typical rating for its type and decade | 70.5 | 76% |
+| Public facts (type, year built, size, county) | 66.3 | 78% |
+| Public facts plus a short homeowner form | 52.2 | 85% |
+| Full survey inputs | 16.4 | 99% |
+
+Public facts barely beat looking up the typical rating for that kind of home. The homeowner form helps, but most of the information in a BER only comes from the survey. For scale, bands B and C are each 75 kWh/m2/yr wide.
+
+- Full write-up: [`reports/FINAL.md`](reports/FINAL.md)
+- 300-word version: [`reports/SUMMARY.md`](reports/SUMMARY.md)
+- Scope and decisions: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md), [`docs/DECISIONS.md`](docs/DECISIONS.md)
 
 ## Quick start
 
