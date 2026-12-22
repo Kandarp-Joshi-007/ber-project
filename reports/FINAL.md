@@ -50,7 +50,7 @@ A random split hides all of this. On a random 80/20 split the T2 error is 8, hal
 
 On average, yes, provided it is refreshed. We used conformal prediction, which sets the width of a range from the errors on recent certificates. When the ranges are recalibrated each month on the previous three months, 90% ranges contain the true rating 90.0% (T0), 89.8% (T1) and 89.4% (T2) of the time. Calibrated once on 2024 and left alone, T2 falls to 80%.
 
-The ranges are wide. The average full width is 285 kWh/m2/yr for T0, 219 for T1 and 64 for T2. Some groups also do worse than the average: top-floor apartments are covered only 78% of the time for T2. By county, we checked only the calibrate-once version, where the weakest were Dublin 6 (77% for T0, 70% for T1) and Dublin 2 (59% for T2).
+The ranges are wide. The average full width is 285 kWh/m2/yr for T0, 219 for T1 and 64 for T2. Some groups also do worse than the average: top-floor apartments are covered only 78% of the time for T2. The weakest counties, in the calibrate-once version, were Dublin 6 (77% for T0, 70% for T1) and Dublin 2 (59% for T2).
 
 ## What could upgrades do? (RQ6)
 
@@ -68,14 +68,18 @@ Where the same building was certified twice with a heat pump added in between, t
 
 ## The estimator
 
-The API and web page serve T0 and T1. They return an estimate, 80% and 90% ranges, and a probability for each band. Each estimate is corrected using certificates from July to September 2026, in ten groups by predicted rating. To check the method, we repeated it with June to August and scored it on September.
+The API and web page serve T0 and T1. They return an estimate, 80% and 90% ranges, and a probability for each band. Each estimate is corrected using certificates from July to September 2026, in ten groups by predicted rating.
 
-| September 2026 check (18,632 certificates) | Average error | 90% range held | Average range width |
-|---|---|---|---|
-| T0, public facts | 42.7 | 91.2% | 188 |
-| T1, plus homeowner form | 38.0 | 90.7% | 161 |
+We then downloaded SEAI's register on 22 December 2026 and scored the estimator on certificates from October on. None of them had been used to build or choose anything.
 
-**These figures are probably optimistic.** We chose the correction method after looking at August and September, so September is not a clean test. A clean one needs certificates from October 2026 on, and on 22 December 2026 the mirror's latest release was still the one we used (1 October). They also shouldn't be read against the 66 and 52 above, which come from uncorrected models over a longer period. On this same September set the uncorrected errors were 62.3 and 51.3.
+| October to December 2026 (50,581 certificates) | Error before correction | Error as served (95% CI) | 90% range held | Average range width |
+|---|---|---|---|---|
+| T0, public facts | 69.3 | 47.9 (46.3-49.7) | 89.8% | 196 |
+| T1, plus homeowner form | 55.3 | 40.4 (38.9-42.0) | 90.1% | 170 |
+
+The ranges hold at the promised rate on new data. They are weakest for the tenth of homes with the highest predicted ratings, where a 90% range held 84% (T0) and 86% (T1) of the time. Among counties with at least 200 certificates, the lowest were Co. Roscommon for T0 (85%) and Dublin 6 for T1 (84%).
+
+This test also exposed a mistake in our own earlier check on September, which gave errors of 42.7 and 38.0. It had left out homes rated above 450, about 2% of the total, because their G label is the same on both scales. The figures above include them. With those homes left out, the new months give 42.7 and 37.1, so the correction method itself has held up.
 
 ## Method
 
@@ -89,9 +93,10 @@ The API and web page serve T0 and T1. They return an estimate, 80% and 90% range
 
 1. The register is not a random sample of Irish homes.
 2. It has no dwelling ID. We match repeat certificates on the building's shape, which misses repeats where an assessor measured differently.
-3. Only about four months of certificates (June to September 2026) follow the method change. The models were trained before it and are corrected afterwards, not retrained.
-4. The published A0 rule needs flags that older certificates lack, so our count of older homes that would re-rate as A0 is an upper bound.
-5. We did not try a neural model, or give the simple type-and-decade median the same correction as the served models. Part of the drop from 62 to 43 could be available to that median too.
+3. The models were trained before the May 2026 method change and are corrected afterwards. They have not been retrained on new-method certificates.
+4. The served correction was fitted without the homes above 450, so its ranges are too narrow for the worst homes. The new-scale errors in the drift section leave out the same homes.
+5. The published A0 rule needs flags that older certificates lack, so our count of older homes that would re-rate as A0 is an upper bound.
+6. We did not try a neural model, or give the simple type-and-decade median the same correction as the served models. Part of the drop from 69 to 48 could be available to that median too.
 
 ## Reproduce
 
@@ -105,6 +110,8 @@ uv run python -m ber.export && uv run python -m ber.serving_check
 uv run python -m ber.whatif
 ```
 
-Details are in `reports/01_data_audit.md`, `02_scales.md`, `03_models.md`, `04_whatif.md` and `05_serving.md`. Every choice is logged in `docs/DECISIONS.md`.
+The October to December test uses SEAI's own export, which SEAI replaces over time, so it can't be downloaded again exactly. `reports/06_fresh_check.md` records the file's hash and `ber.fresh_check` reruns the test on any later export.
+
+Details are in `reports/01_data_audit.md`, `02_scales.md`, `03_models.md`, `04_whatif.md`, `05_serving.md` and `06_fresh_check.md`. Every choice is logged in `docs/DECISIONS.md`.
 
 Contains data from the Sustainable Energy Authority of Ireland (SEAI), licensed CC BY 4.0, via the `FionnHughes/irish-building-energy-ratings` mirror.

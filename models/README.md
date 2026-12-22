@@ -17,7 +17,9 @@ The surveyor tier (T2) is not served: a surveyor has the full DEAP inputs.
 Calibration (D-020, D-022): the latest 3 months of new-scale certificates, split into ten bins
 by predicted rating. Each bin shifts the estimate by its median residual (new DEAP 4.3
 certificates rate the same home lower, by more for worse homes; D-018) and sets its own
-interval width. `reports/05_serving.md` checks this on a later month.
+interval width. `reports/06_fresh_check.md` tests this on October to December 2026 (T0 MAE 47.9,
+T1 40.4), and that is the accuracy the API quotes. `05_serving.md` is the earlier check, which
+left out homes above 450 (D-025).
 
 ## Rebuild
 
@@ -27,6 +29,8 @@ uv run python -m ber.clean
 uv run python -m ber.train --tiers T0 T1 --bootstrap 0 --out-dir /tmp/reports  # ~3 min
 uv run python -m ber.export          # copies T0/T1 here
 uv run python -m ber.serving_check   # writes reports/05_serving.md and recent_check
+# SEAI export: "Download All Data" at https://ndber.seai.ie/BERResearchTool/ber/search.aspx
+uv run python -m ber.fresh_check --register BERPublicsearch.txt --downloaded 2026-12-22  # writes recent_check; run after serving_check
 uv run python -m ber.whatif          # trains T2 if needed (~20 min), writes whatif.json + reports/04_whatif.md
 ```
 

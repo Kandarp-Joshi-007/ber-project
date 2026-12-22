@@ -1468,23 +1468,22 @@
  "data_hash": "a7c26e3f08c2",
  "recent_check": {
   "calibrated_on": [
-   "2026-06",
    "2026-07",
-   "2026-08"
+   "2026-09"
   ],
-  "evaluated_on": "2026-09",
-  "n": 18632,
-  "mae": 42.670186662388424,
-  "coverage_90": 0.9118720480893087,
+  "evaluated_on": "2026-10 to 2026-12",
+  "n": 50581,
+  "mae": 47.9367681694134,
+  "coverage_90": 0.8984598960083826,
   "coverage_90_by_type": {
-   "Detached house": 0.8839712918660287,
-   "End of terrace house": 0.91415313225058,
-   "Ground-floor apartment": 0.9843373493975903,
-   "Maisonette": 0.9965753424657534,
-   "Mid-floor apartment": 0.984251968503937,
-   "Mid-terrace house": 0.8925659472422063,
-   "Semi-detached house": 0.906152889993785,
-   "Top-floor apartment": 0.9565217391304348
+   "Detached house": 0.8708764839605961,
+   "End of terrace house": 0.8958456973293768,
+   "Ground-floor apartment": 0.9611734253666955,
+   "Maisonette": 0.9709944751381215,
+   "Mid-floor apartment": 0.9544440904746735,
+   "Mid-terrace house": 0.8950639204545454,
+   "Semi-detached house": 0.9042211430706014,
+   "Top-floor apartment": 0.9536784741144414
   }
  }
 }

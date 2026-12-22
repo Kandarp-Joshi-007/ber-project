@@ -13,6 +13,8 @@ This project asks how well an Irish home's Building Energy Rating (BER) can be p
 
 Public facts barely beat looking up the typical rating for that kind of home. The homeowner form helps, but most of the information in a BER only comes from the survey. For scale, bands B and C are each 75 kWh/m2/yr wide.
 
+The web app corrects its estimates for SEAI's May 2026 method change. On 50,581 certificates from October to December 2026, which played no part in building it, its average error was 48 with public facts and 40 with the homeowner form, and its 90% ranges held 90% of the time.
+
 - Full write-up: [`reports/FINAL.md`](reports/FINAL.md)
 - 300-word version: [`reports/SUMMARY.md`](reports/SUMMARY.md)
 - Scope and decisions: [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md), [`docs/DECISIONS.md`](docs/DECISIONS.md)

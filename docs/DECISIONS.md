@@ -118,6 +118,7 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 - **What:** `ber.conformal.binned_calibration`. The serving window (latest 3 months of new-scale certificates, D-020) is split into ten equal-count bins of the raw prediction. For each bin: the estimate is shifted by the bin's median residual, the 80/90% ranges use the bin's own conformal quantile around it, and band probabilities come from the bin's residual quantiles.
 - **Why:** D-020 serves one shift and one width for every home. The shift is about -36 kWh/m2/yr (T0), but the DEAP 4.3 drop grows with the rating: about -4 for homes predicted below 40 and -135 for the worst tenth. With one global shift a 2024 new build came out at 1 kWh/m2/yr, and the worst tenth of homes was covered only 55% of the time (new builds 100%).
 - **Check (`reports/05_serving.md`, calibrate on June-August 2026, evaluate September, 18,632 new-scale certificates):** T0 MAE 52.7 -> 42.7, coverage 90.1% -> 91.2%, worst bin 55% -> 89%, mean width 241 -> 188. T1 MAE 44.7 -> 38.0, coverage 89.8% -> 90.7%, worst bin 55% -> 88%, width 195 -> 161. A second check (June-July -> August) agrees. Every dwelling type is at 88% or above.
+- **Update 2026-12-22:** the clean test has been run, see D-025.
 - **Caveat:** these months are inside the Phase 3 test period and were looked at to choose this method; the August and September checks are not untouched holdouts. The next month of SEAI data is the clean test. Band probabilities treat a home's error as typical of its bin; they are approximate.
 
 ## D-023 What-if simulator design (2026-12-13, approved by the owner 2026-12-22)
@@ -133,3 +134,12 @@ Guesses are marked `ASSUMPTION:`. Newest last.
 - **Why:** a homeowner does not know their U-values, and serving T2 would need its 79 MB model and a ~70-field form (D-021). Typical changes for similar homes are honest about what can be said without a survey.
 - **Alternatives:** serve T2 with a short form that fills the rest from typical values for the type and era (more personal, but mostly made-up inputs); apply the change to the user's own estimate (rejected: the change is on the old DEAP method while the estimate is calibrated to the new one).
 
+
+## D-025 Clean test of the served models on October to December 2026 (2026-12-22)
+- **What:** `ber.fresh_check` scores the committed T0 and T1 models and their D-022 calibration on 50,581 certificates assessed 1 October to 21 December 2026, for homes not certified before. Nothing was refitted. The data is SEAI's own register export, downloaded 2026-12-22, because the mirror has not been updated since 1 October. All research results stay on the pinned snapshot.
+- **Result (`reports/06_fresh_check.md`):** T0 MAE 47.9 and 90% coverage 89.8%; T1 MAE 40.4 and coverage 90.1%. The D-022 calibration holds on data it was not chosen on.
+- **Error found in the earlier check:** `ber.serving_check` keeps `rating_scale == "new"`. A G label above 450 fits both scales and is marked `unknown`, so the check, and the calibration window, left out the worst 2% or so of homes. That made the September MAE look better than it was (42.7 for T0). On the same restricted population the new months also give 42.7. From June 2026 every certificate uses the new scale, so the fresh check goes by assessment date and keeps them.
+- **Changed:** `recent_check` in `models/*_meta.json`, so the API and page quote the new figures. Estimates and ranges are the same as before.
+- **Weak spots:** the tenth of homes with the highest predicted ratings has 83.7% (T0) and 85.5% (T1) coverage. Detached houses have 87.1% (T0), so the API now warns about their range.
+- **Data handling:** the export pads text with spaces, which would turn fuel types into missing values; `read_register` strips them, and the check stops if over 1% of a column's labels are unknown to the model. SEAI also drops some older certificates, so "certified before" looks at the pinned file as well.
+- **Next step, for the owner to decide:** recalibrate on October to December with the homes above 450 included. It should lift coverage for the worst homes, and would need a later month to test.
