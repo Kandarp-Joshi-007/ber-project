@@ -47,7 +47,7 @@ def synthetic_frame(n: int = 600, seed: int = 0) -> pl.DataFrame:
     ).with_columns(pl.col("firstsolarpvnopanels").fill_nan(None))
 
 
-def write_bundle(out: Path, tiers: tuple[str, ...] = ("T0", "T1")) -> Path:
+def write_bundle(out: Path, tiers: tuple[str, ...] = ("T0", "T1"), whatif: bool = True) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     df = synthetic_frame()
     for tier in tiers:
@@ -103,4 +103,41 @@ def write_bundle(out: Path, tiers: tuple[str, ...] = ("T0", "T1")) -> Path:
             "data_hash": "test",
         }
         (out / f"{tier}_meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    if whatif:
+        (out / "whatif.json").write_text(json.dumps(WHATIF_TABLE), encoding="utf-8")
     return out
+
+
+WHATIF_TABLE: dict[str, Any] = {
+    "disclaimer": "These are associational estimates, not causal effects.",
+    "basis": "test",
+    "scenarios": {"wall": "Wall insulation", "heat_pump": "Heat pump"},
+    "cells": [
+        {
+            "scenario": "wall",
+            "type_group": "Semi-d / end terrace",
+            "era": "1971-1990",
+            "n": 900,
+            "median_base": 250.0,
+            "median_change": -40.0,
+            "p10_change": -70.0,
+            "p90_change": -15.0,
+            "share_reaching_b2": 0.05,
+            "support": 5000,
+            "thin_support": False,
+        },
+        {
+            "scenario": "heat_pump",
+            "type_group": "Semi-d / end terrace",
+            "era": "1971-1990",
+            "n": 900,
+            "median_base": 250.0,
+            "median_change": -90.0,
+            "p10_change": -130.0,
+            "p90_change": -50.0,
+            "share_reaching_b2": 0.2,
+            "support": 150,
+            "thin_support": True,
+        },
+    ],
+}

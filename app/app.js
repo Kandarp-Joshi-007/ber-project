@@ -124,6 +124,36 @@
     out.hidden = false;
   }
 
+  // Typical model-estimated change from upgrades for homes of this type and era (GET /whatif).
+  const wi = document.getElementById("whatif");
+  async function whatif(b) {
+    wi.hidden = true;
+    const q = new URLSearchParams({ dwelling_type: b.dwelling_type, year_built: String(b.year_built) });
+    const r = await fetch(`whatif?${q}`);
+    if (!r.ok) return; // optional feature: no table, no section
+    const w = await r.json();
+    if (!w.upgrades.length) return;
+    document.getElementById("whatif-intro").textContent =
+      `For ${w.type_group.toLowerCase()} homes built ${w.era}, the surveyor-level model ` +
+      "estimates these changes when an upgrade is applied to certificates of similar homes. " +
+      "Negative means a better (lower) rating.";
+    const fmt = (v) => `${v > 0 ? "+" : ""}${Math.round(v)}`;
+    document.getElementById("whatif-rows").replaceChildren(...w.upgrades.map((u) => {
+      const tr = document.createElement("tr");
+      const cells = [
+        u.label + (u.thin_support ? " (few similar homes: rough)" : ""),
+        fmt(u.median_change),
+        `${fmt(u.p10_change)} to ${fmt(u.p90_change)}`,
+        `${Math.round(u.share_reaching_b2 * 100)}%`,
+      ];
+      tr.append(...cells.map((t) => { const td = document.createElement("td"); td.textContent = t; return td; }));
+      if (u.thin_support) tr.className = "thin";
+      return tr;
+    }));
+    document.getElementById("whatif-disclaimer").textContent = `${w.disclaimer} ${w.basis}`;
+    wi.hidden = false;
+  }
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     err.hidden = true;
@@ -136,6 +166,7 @@
       const data = await r.json();
       if (!r.ok) { out.hidden = true; showError(detail(data.detail)); return; }
       render(data);
+      whatif(body()).catch(() => { wi.hidden = true; });
     } catch (e) {
       showError("The estimate service is not reachable.");
     }
