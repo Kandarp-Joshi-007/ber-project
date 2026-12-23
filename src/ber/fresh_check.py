@@ -6,8 +6,9 @@ Usage:
 The input is SEAI's full register export ("Download All Data" on the BER Research Tool).
 Models and calibration are used exactly as committed in models/; nothing is fitted here.
 Only `recent_check`, the accuracy the API quotes, is updated.
-Every certificate assessed after the pin counts, including those above 450 kWh/m2/yr,
-which ber.serving_check leaves out because their G label fits both rating scales.
+Every certificate assessed after the last one used for calibration counts, including
+those above 450 kWh/m2/yr, which ber.serving_check leaves out because their G label fits
+both rating scales.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ import argparse
 import hashlib
 import json
 from collections.abc import Callable
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -135,10 +136,7 @@ def _check_levels(df: pl.DataFrame, categories: dict[str, list[str]]) -> None:
 
 def evaluate(fresh: pl.DataFrame, model_dir: Path, tier: str) -> dict[str, Any]:
     meta = json.loads((model_dir / f"{tier}_meta.json").read_text(encoding="utf-8"))
-    booster = lgb.Booster(model_file=str(model_dir / f"{tier}.txt"))
-    _check_levels(fresh, meta["categories"])
-    x, _ = to_model_frame(fresh, meta["columns"], meta["categories"])
-    raw = np.asarray(booster.predict(x))
+    raw = raw_predictions(fresh, model_dir, tier)
     est, half, which = apply_calibration(raw, meta["interval_new_scale"]["bins"], LEVEL)
     d = fresh.select(
         pl.col(TARGET).alias("y"),
@@ -237,6 +235,42 @@ def _worst_first(rows: dict[str, Summary]) -> dict[str, Summary]:
     return dict(sorted(rows.items(), key=lambda kv: kv[1]["coverage"]))
 
 
+def first_unseen_day(model_dir: Path, tiers: tuple[str, ...]) -> date:
+    """The day after the last certificate used for calibration, so a check is never in-sample."""
+    days = [START]
+    for t in tiers:
+        meta = json.loads((model_dir / f"{t}_meta.json").read_text(encoding="utf-8"))
+        last = meta["interval_new_scale"]["window"].get("last_date")
+        if last is not None:
+            days.append(date.fromisoformat(last) + timedelta(days=1))
+    return max(days)
+
+
+def load_fresh(register: Path, model_dir: Path, start: date, end: date) -> pl.DataFrame:
+    """Cleaned, unseen certificates from the export with every column the tiers need."""
+    needed = {TARGET, "typeofrating", *FINGERPRINT_COLUMNS}
+    for t in TIERS:
+        needed |= set(json.loads((model_dir / f"{t}_meta.json").read_text())["columns"])
+    # Column types come from the pinned file, so both files are read the same way.
+    schema = pl.read_parquet_schema(RAW_FILE)
+    df = read_register(register, {c: schema[c] for c in sorted(needed)})
+    fresh = select_fresh(
+        df, start, end, pl.read_parquet(RAW_FILE, columns=list(FINGERPRINT_COLUMNS))
+    )
+    if fresh.is_empty():
+        raise ValueError(f"no new certificates from {start} to {end} in {register}")
+    return fresh
+
+
+def raw_predictions(df: pl.DataFrame, model_dir: Path, tier: str) -> np.ndarray:
+    """Model output before the serving correction."""
+    meta = json.loads((model_dir / f"{tier}_meta.json").read_text(encoding="utf-8"))
+    _check_levels(df, meta["categories"])
+    x, _ = to_model_frame(df, meta["columns"], meta["categories"])
+    booster = lgb.Booster(model_file=str(model_dir / f"{tier}.txt"))
+    return np.asarray(booster.predict(x))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--register", type=Path, required=True)
@@ -245,14 +279,8 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("reports/06_fresh_check.md"))
     args = parser.parse_args()
 
-    needed = {TARGET, "typeofrating", *FINGERPRINT_COLUMNS}
-    for t in TIERS:
-        needed |= set(json.loads((args.models / f"{t}_meta.json").read_text())["columns"])
-    # Column types come from the pinned file, so both files are read the same way.
-    pinned = pl.read_parquet_schema(RAW_FILE)
-    df = read_register(args.register, {c: pinned[c] for c in sorted(needed)})
-    old = pl.read_parquet(RAW_FILE, columns=list(FINGERPRINT_COLUMNS))
-    fresh = select_fresh(df, START, args.downloaded, old)
+    start = first_unseen_day(args.models, TIERS)
+    fresh = load_fresh(args.register, args.models, start, args.downloaded)
     res = {t: evaluate(fresh, args.models, t) for t in TIERS}
     with args.register.open("rb") as fh:
         digest = hashlib.file_digest(fh, "sha256").hexdigest()

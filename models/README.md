@@ -14,12 +14,12 @@ Trained on certificates up to 31 Dec 2023, early-stopped on 2024 (D-017, D-019);
 2025-26 certificates of unseen homes: T0 66.3, T1 52.2 kWh/m2/yr (`reports/03_models.md`).
 The surveyor tier (T2) is not served: a surveyor has the full DEAP inputs.
 
-Calibration (D-020, D-022): the latest 3 months of new-scale certificates, split into ten bins
-by predicted rating. Each bin shifts the estimate by its median residual (new DEAP 4.3
-certificates rate the same home lower, by more for worse homes; D-018) and sets its own
-interval width. `reports/06_fresh_check.md` tests this on October to December 2026 (T0 MAE 47.9,
-T1 40.4), and that is the accuracy the API quotes. `05_serving.md` is the earlier check, which
-left out homes above 450 (D-025).
+Calibration (D-022, refitted in D-026): new-scale certificates from 1 October to 21 December
+2026, split into ten bins by predicted rating. Each bin shifts the estimate by its median
+residual (new DEAP 4.3 certificates rate the same home lower, by more for worse homes; D-018)
+and sets its own interval width. `reports/07_recalibration.md` checks the refit on December,
+and that is the accuracy the API quotes. The clean test of the earlier calibration is
+`reports/06_fresh_check.md` (T0 MAE 47.9, T1 40.4).
 
 ## Rebuild
 
@@ -30,9 +30,13 @@ uv run python -m ber.train --tiers T0 T1 --bootstrap 0 --out-dir /tmp/reports  #
 uv run python -m ber.export          # copies T0/T1 here
 uv run python -m ber.serving_check   # writes reports/05_serving.md and recent_check
 # SEAI export: "Download All Data" at https://ndber.seai.ie/BERResearchTool/ber/search.aspx
-uv run python -m ber.fresh_check --register BERPublicsearch.txt --downloaded 2026-12-22  # writes recent_check; run after serving_check
+uv run python -m ber.recalibrate --register BERPublicsearch.txt --downloaded 2026-12-22 \
+  --start 2026-10-01 --holdout-from 2026-12-01   # replaces the calibration; run after serving_check
 uv run python -m ber.whatif          # trains T2 if needed (~20 min), writes whatif.json + reports/04_whatif.md
 ```
 
 Contains data from the Sustainable Energy Authority of Ireland (SEAI), CC BY 4.0, via the
 `FionnHughes/irish-building-energy-ratings` mirror (revision in `data/SNAPSHOT.md`).
+
+With a later SEAI export, `ber.fresh_check --register <file> --downloaded <date>` tests the
+current models on certificates after the calibration window.
