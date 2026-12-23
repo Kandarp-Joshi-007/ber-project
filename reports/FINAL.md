@@ -68,7 +68,7 @@ Where the same building was certified twice with a heat pump added in between, t
 
 ## The estimator
 
-The API and web page serve T0 and T1. They return an estimate, 80% and 90% ranges, and a probability for each band. Each estimate is corrected using certificates from July to September 2026, in ten groups by predicted rating.
+The API and web page serve T0 and T1. They return an estimate, 80% and 90% ranges, and a probability for each band. For the test below, each estimate was corrected using certificates from July to September 2026, in ten groups by predicted rating.
 
 We then downloaded SEAI's register on 22 December 2026 and scored the estimator on certificates from October on. None of them had been used to build or choose anything.
 
@@ -80,6 +80,8 @@ We then downloaded SEAI's register on 22 December 2026 and scored the estimator 
 The ranges hold at the promised rate on new data. They are weakest for the tenth of homes with the highest predicted ratings, where a 90% range held 84% (T0) and 86% (T1) of the time. Among counties with at least 200 certificates, the lowest were Co. Roscommon for T0 (85%) and Dublin 6 for T1 (84%).
 
 This test also exposed a mistake in our own earlier check on September, which gave errors of 42.7 and 38.0. It had left out homes rated above 450, about 2% of the total, because their G label is the same on both scales. The figures above include them. With those homes left out, the new months give 42.7 and 37.1, so the correction method itself has held up.
+
+After the test we refitted the correction on these October to December certificates, worst homes included, and the app now uses that version. In a trial fitted on October and November and scored on December, the 90% range for the highest predicted ratings held 89% (T0) and 91% (T1) of the time, up from 84% and 86%. The version in the app needs January's certificates for a clean test of its own.
 
 ## Method
 
@@ -94,9 +96,10 @@ This test also exposed a mistake in our own earlier check on September, which ga
 1. The register is not a random sample of Irish homes.
 2. It has no dwelling ID. We match repeat certificates on the building's shape, which misses repeats where an assessor measured differently.
 3. The models were trained before the May 2026 method change and are corrected afterwards. They have not been retrained on new-method certificates.
-4. The served correction was fitted without the homes above 450, so its ranges are too narrow for the worst homes. The new-scale errors in the drift section leave out the same homes.
-5. The published A0 rule needs flags that older certificates lack, so our count of older homes that would re-rate as A0 is an upper bound.
-6. We did not try a neural model, or give the simple type-and-decade median the same correction as the served models. Part of the drop from 69 to 48 could be available to that median too.
+4. The app's ranges are symmetric around the estimate, so for old homes the low end can be unrealistic, even below zero.
+5. The new-scale errors in the drift section leave out homes rated above 450, because their label doesn't show which scale they are on.
+6. The published A0 rule needs flags that older certificates lack, so our count of older homes that would re-rate as A0 is an upper bound.
+7. We did not try a neural model, or give the simple type-and-decade median the same correction as the served models. Part of the drop from 69 to 48 could be available to that median too.
 
 ## Reproduce
 
@@ -110,8 +113,8 @@ uv run python -m ber.export && uv run python -m ber.serving_check
 uv run python -m ber.whatif
 ```
 
-The October to December test uses SEAI's own export, which SEAI replaces over time, so it can't be downloaded again exactly. `reports/06_fresh_check.md` records the file's hash and `ber.fresh_check` reruns the test on any later export.
+The October to December test uses SEAI's own export, which SEAI replaces over time, so it can't be downloaded again exactly. `reports/06_fresh_check.md` records the file's hash and `ber.fresh_check` tests the current app on any later export. `ber.recalibrate` refits the correction.
 
-Details are in `reports/01_data_audit.md`, `02_scales.md`, `03_models.md`, `04_whatif.md`, `05_serving.md` and `06_fresh_check.md`. Every choice is logged in `docs/DECISIONS.md`.
+Details are in `reports/01_data_audit.md`, `02_scales.md`, `03_models.md`, `04_whatif.md`, `05_serving.md`, `06_fresh_check.md` and `07_recalibration.md`. Every choice is logged in `docs/DECISIONS.md`.
 
 Contains data from the Sustainable Energy Authority of Ireland (SEAI), licensed CC BY 4.0, via the `FionnHughes/irish-building-energy-ratings` mirror.
