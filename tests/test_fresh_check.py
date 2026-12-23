@@ -108,15 +108,16 @@ def test_apply_calibration_uses_each_bins_shift_and_width() -> None:
         {"upper": 100.0, "shift": -5.0, "q": {"0.9": 10.0}},
         {"upper": math.inf, "shift": -50.0, "q": {"0.9": 80.0}},
     ]
-    est, half, which = apply_calibration(np.array([100.0, 101.0]), bins, "0.9")
+    est, lo, hi, which = apply_calibration(np.array([100.0, 101.0]), bins, "0.9")
     assert est.tolist() == [95.0, 51.0]
-    assert half.tolist() == [10.0, 80.0]
+    assert lo.tolist() == [85.0, -29.0]
+    assert hi.tolist() == [105.0, 131.0]
     assert which.tolist() == [0, 1]
 
 
 def test_summarise_reports_error_and_coverage() -> None:
     y = np.array([100.0, 100.0, 100.0, 500.0])
-    s = summarise(y, np.full(4, 120.0), np.full(4, 110.0), np.full(4, 10.0))
+    s = summarise(y, np.full(4, 120.0), np.full(4, 110.0), np.full(4, 100.0), np.full(4, 120.0))
     assert s["n"] == 4
     assert s["mae_raw"] == pytest.approx((20 * 3 + 380) / 4)
     assert s["mae_served"] == pytest.approx((10 * 3 + 390) / 4)

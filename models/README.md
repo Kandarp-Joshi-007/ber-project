@@ -17,7 +17,7 @@ The surveyor tier (T2) is not served: a surveyor has the full DEAP inputs.
 Calibration (D-022, refitted in D-026): new-scale certificates from 1 October to 21 December
 2026, split into ten bins by predicted rating. Each bin shifts the estimate by its median
 residual (new DEAP 4.3 certificates rate the same home lower, by more for worse homes; D-018)
-and sets its own interval width. `reports/07_recalibration.md` checks the refit on December,
+and sets the low and high ends of its ranges (D-027). `reports/08_ranges.md` checks this on December,
 and that is the accuracy the API quotes. The clean test of the earlier calibration is
 `reports/06_fresh_check.md` (T0 MAE 47.9, T1 40.4).
 

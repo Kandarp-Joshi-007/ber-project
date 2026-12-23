@@ -68,12 +68,12 @@ def test_prediction_shape(bundle: ModelBundle) -> None:
     assert p.band_of_estimate == new_band_of(p.rating, False)
 
 
-def test_intervals_are_centred_on_the_estimate(bundle: ModelBundle) -> None:
-    p = bundle.predict("T0", HOME_T0)
-    assert [i.level for i in p.intervals] == [0.8, 0.9]
-    i80, i90 = p.intervals
-    assert i90.low < i80.low < p.rating < i80.high < i90.high
-    assert p.rating - i90.low == pytest.approx(i90.high - p.rating)
+def test_ranges_contain_the_estimate_and_nest(bundle: ModelBundle) -> None:
+    for tier, home in (("T0", HOME_T0), ("T1", HOME_T1)):
+        p = bundle.predict(tier, home)
+        assert [i.level for i in p.intervals] == [0.8, 0.9]
+        i80, i90 = p.intervals
+        assert i90.low <= i80.low <= p.rating <= i80.high <= i90.high
 
 
 def test_t0_never_claims_a0(bundle: ModelBundle) -> None:
@@ -164,4 +164,5 @@ def test_estimate_is_shifted_by_its_bins_median_residual(tmp_path: Path) -> None
     base = ModelBundle.load(src).predict("T0", HOME_T0)
     moved = ModelBundle.load(shifted).predict("T0", HOME_T0)
     assert moved.rating == pytest.approx(base.rating - 30.0)
-    assert moved.intervals[1].low == pytest.approx(base.intervals[1].low - 30.0)
+    # The range has its own ends (D-027), so the shift does not move it.
+    assert moved.intervals == base.intervals
