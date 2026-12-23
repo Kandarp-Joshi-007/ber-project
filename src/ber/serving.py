@@ -4,8 +4,8 @@ A bundle directory holds `<tier>.txt` (LightGBM) and `<tier>_meta.json` (columns
 training categories, numeric ranges and serving calibration). Calibration uses the latest
 3 months of new-scale certificates (D-020), split into bins by predicted rating (D-022).
 For the bin a home falls in: estimate = model output + the bin's median residual;
-interval = estimate +/- the bin's conformal quantile; P(band) = share of the bin's
-residuals that would put the true rating inside the band.
+interval = the bin's low and high ends, scaled by the model output (D-027);
+P(band) = share of the bin's residuals that would put the true rating inside the band.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from ber.conformal import binned_lookup
+from ber.conformal import binned_lookup, range_ends
 from ber.scales import NEW_BANDS, is_fossil_free_main, new_band_of
 
 LEVELS = ("0.8", "0.9")
@@ -168,12 +168,10 @@ class ModelBundle:
         # The model learned mostly old-method certificates; DEAP 4.3 certificates rate the
         # same home lower, by more for worse homes (D-018, D-022). The estimate is shifted
         # by the median residual of recent certificates with a similar raw prediction,
-        # which is also the centre of the intervals.
+        # and the range has its own low and high end (D-027).
         rating = raw + float(cal["shift"])
         intervals = [
-            Interval(float(lvl), rating - cal["q"][lvl], rating + cal["q"][lvl])
-            for lvl in LEVELS
-            if lvl in cal["q"]
+            Interval(float(lvl), *range_ends(cal, raw, lvl)) for lvl in LEVELS if lvl in cal["q"]
         ]
         fossil_free: bool | None = None
         if "mainspaceheatingfuel" in m.columns:

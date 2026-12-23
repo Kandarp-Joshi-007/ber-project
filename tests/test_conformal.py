@@ -103,3 +103,33 @@ def test_binned_calibration_uses_fewer_bins_for_small_samples() -> None:
     bins = binned_calibration(pred, rng.normal(0, 5, 1200), (0.9,), n_bins=10, min_rows=500)
     assert len(bins) == 2
     assert all(b["n"] >= 500 for b in bins)
+
+
+def test_range_ends_follow_skewed_errors_and_stay_above_zero() -> None:
+    from ber.conformal import binned_calibration, range_ends
+
+    rng = np.random.default_rng(2)
+    pred = rng.uniform(100, 700, 20000)
+    # Truth is a positive, right-skewed multiple of the prediction, like old homes.
+    truth = pred * rng.lognormal(-0.3, 0.5, pred.size)
+    (cal,) = binned_calibration(pred, truth - pred, (0.9,), n_bins=1)
+    p2 = rng.uniform(100, 700, 5000)
+    t2 = p2 * rng.lognormal(-0.3, 0.5, p2.size)
+    ends = np.array([range_ends(cal, p, "0.9") for p in p2])
+    assert ends[:, 0].min() > 0
+    assert (t2 < ends[:, 0]).mean() == pytest.approx(0.05, abs=0.01)
+    assert (t2 > ends[:, 1]).mean() == pytest.approx(0.05, abs=0.01)
+    symmetric = {k: v for k, v in cal.items() if k != "ends"}
+    assert range_ends(symmetric, 100.0, "0.9")[0] < 0
+
+
+def test_range_ends_are_offsets_for_low_predictions() -> None:
+    from ber.conformal import binned_calibration, range_ends
+
+    rng = np.random.default_rng(3)
+    pred = rng.uniform(-1, 40, 2000)
+    (cal,) = binned_calibration(pred, rng.normal(0, 5, 2000), (0.9,), n_bins=1)
+    assert not cal["ends"]["0.9"]["scaled"]
+    lo, hi = range_ends(cal, 0.0, "0.9")
+    assert lo == pytest.approx(-8.2, abs=0.8)
+    assert hi == pytest.approx(8.2, abs=0.8)

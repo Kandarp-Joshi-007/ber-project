@@ -13,6 +13,8 @@ import numpy as np
 import polars as pl
 from numpy.typing import ArrayLike
 
+SCALE_FROM = 50.0  # kWh/m2/yr; see _ends
+
 
 def conformal_quantile(abs_residuals: ArrayLike, level: float) -> float:
     """The ceil((n+1)*level)-th smallest absolute residual; inf if n is too small."""
@@ -71,6 +73,35 @@ def rolling_mondrian(
     return pl.concat(parts)
 
 
+def _ends(pred: np.ndarray, resid: np.ndarray, level: float) -> dict[str, Any]:
+    """Low and high range ends with an equal share of calibration rows missed on each side.
+
+    Errors grow with the rating, so one fixed offset per bin gives the lowest predictions in a
+    bin an end that is too low. Where every prediction is at least SCALE_FROM the ends are
+    fractions of the prediction (`scaled`); below that, dividing by a value near zero is
+    unstable and they are offsets.
+    """
+    scaled = bool(pred.min() >= SCALE_FROM)
+    s = np.sort((pred + resid) / pred if scaled else resid)
+    n = s.size
+    tail = (1.0 - level) / 2.0
+    lo = max(math.floor((n + 1) * tail), 1)
+    hi = min(math.ceil((n + 1) * (1.0 - tail)), n)
+    return {"lo": float(s[lo - 1]), "hi": float(s[hi - 1]), "scaled": scaled}
+
+
+def range_ends(cal: dict[str, Any], pred: float, level: str) -> tuple[float, float]:
+    """The range for a raw prediction in bin `cal`. Bins fitted before D-027 have no `ends`
+    and use the symmetric half-width `q`."""
+    if "ends" not in cal:
+        centre = pred + float(cal["shift"])
+        return centre - float(cal["q"][level]), centre + float(cal["q"][level])
+    e = cal["ends"][level]
+    if e["scaled"]:
+        return pred * e["lo"], pred * e["hi"]
+    return pred + e["lo"], pred + e["hi"]
+
+
 def binned_calibration(
     pred: ArrayLike,
     resid: ArrayLike,
@@ -83,7 +114,8 @@ def binned_calibration(
 
     Calibration rows are split into equal-count bins of the prediction. Each bin keeps its
     median residual (`shift`, the bias correction), the conformal quantile of residuals
-    around that median per level (`q`), and `grid` residual quantiles for band
+    around that median per level (`q`), separate low and high range ends per level (`ends`,
+    D-027), and `grid` residual quantiles for band
     probabilities. The last bin's `upper` is inf. Fewer bins are used when a bin would
     hold fewer than `min_rows` rows.
     """
@@ -102,6 +134,7 @@ def binned_calibration(
                 "n": int(rb.size),
                 "shift": shift,
                 "q": {str(lvl): conformal_quantile(np.abs(rb - shift), lvl) for lvl in levels},
+                "ends": {str(lvl): _ends(p[which == i], rb, lvl) for lvl in levels},
                 "residual_quantiles": [float(v) for v in np.quantile(rb, np.linspace(0, 1, grid))],
             }
         )

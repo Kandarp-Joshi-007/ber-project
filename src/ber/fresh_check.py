@@ -25,6 +25,7 @@ import lightgbm as lgb
 import numpy as np
 import polars as pl
 
+from ber.conformal import range_ends
 from ber.features import to_model_frame
 from ber.io import DATE_COLUMN, FLOOR_AREA, RAW_FILE, TARGET, parse_assessment_date
 from ber.metrics import block_bootstrap_ci
@@ -95,26 +96,28 @@ def select_fresh(
 
 def apply_calibration(
     raw: np.ndarray, bins: list[dict[str, Any]], level: str
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Served estimate, interval half-width and bin index for each raw prediction."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Served estimate, range low and high end, and bin index for each raw prediction."""
     which = np.searchsorted([b["upper"] for b in bins[:-1]], raw, side="left")
     shift = np.array([b["shift"] for b in bins])
-    q = np.array([b["q"][level] for b in bins])
-    return raw + shift[which], q[which], which
+    ends = np.array([range_ends(bins[i], p, level) for i, p in zip(which, raw, strict=True)])
+    return raw + shift[which], ends[:, 0], ends[:, 1], which
 
 
-def summarise(y: np.ndarray, raw: np.ndarray, est: np.ndarray, half: np.ndarray) -> Summary:
+def summarise(
+    y: np.ndarray, raw: np.ndarray, est: np.ndarray, lo: np.ndarray, hi: np.ndarray
+) -> Summary:
     return {
         "n": int(y.size),
         "mae_raw": float(np.abs(y - raw).mean()),
         "mae_served": float(np.abs(y - est).mean()),
-        "coverage": float((np.abs(y - est) <= half).mean()),
-        "width": float(2 * half.mean()),
+        "coverage": float(((y >= lo) & (y <= hi)).mean()),
+        "width": float((hi - lo).mean()),
     }
 
 
 def _of(d: pl.DataFrame) -> Summary:
-    return summarise(*(d[c].to_numpy() for c in ("y", "raw", "est", "half")))
+    return summarise(*(d[c].to_numpy() for c in ("y", "raw", "est", "lo", "hi")))
 
 
 def _groups(d: pl.DataFrame, key: str, min_n: int = 1) -> dict[str, Summary]:
@@ -137,12 +140,13 @@ def _check_levels(df: pl.DataFrame, categories: dict[str, list[str]]) -> None:
 def evaluate(fresh: pl.DataFrame, model_dir: Path, tier: str) -> dict[str, Any]:
     meta = json.loads((model_dir / f"{tier}_meta.json").read_text(encoding="utf-8"))
     raw = raw_predictions(fresh, model_dir, tier)
-    est, half, which = apply_calibration(raw, meta["interval_new_scale"]["bins"], LEVEL)
+    est, lo, hi, which = apply_calibration(raw, meta["interval_new_scale"]["bins"], LEVEL)
     d = fresh.select(
         pl.col(TARGET).alias("y"),
         pl.Series("raw", raw),
         pl.Series("est", est),
-        pl.Series("half", half),
+        pl.Series("lo", lo),
+        pl.Series("hi", hi),
         pl.Series("bin", which),
         pl.col("assessment_date").dt.strftime("%Y-%m").alias("month"),
         pl.col("assessment_date").dt.truncate("1w").alias("week"),

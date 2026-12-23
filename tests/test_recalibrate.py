@@ -30,7 +30,7 @@ def test_holdout_compares_both_corrections_on_the_last_month(tmp_path: Path) -> 
     assert r["current"]["0.9"]["n"] == r["new"]["0.9"]["n"] == 2000
     assert r["new"]["0.9"]["mae_served"] < r["current"]["0.9"]["mae_served"]
     assert r["new"]["0.9"]["coverage"] == pytest.approx(0.9, abs=0.03)
-    assert "Fitted again" in render({"T0": r}, date(2026, 12, 1), {"sha256": "ab"}, 6000)
+    assert "Separate ends" in render({"T0": r}, date(2026, 12, 1), {"sha256": "ab"}, 6000)
 
 
 def test_save_replaces_bins_and_the_bundle_still_serves(tmp_path: Path) -> None:
@@ -40,6 +40,8 @@ def test_save_replaces_bins_and_the_bundle_still_serves(tmp_path: Path) -> None:
     df = _drifted()
     save(df, models, "T0", holdout(df, models, "T0", date(2026, 12, 1)))
     after = json.loads(path.read_text())
+    # The committed calibration has now seen December, so it is no longer compared.
+    assert "current" not in holdout(df, models, "T0", date(2026, 12, 1))
     assert (models / "T0.txt").read_bytes() == booster
     assert after["interval_new_scale"]["window"]["n"] == df.height
     assert after["interval_new_scale"]["bins"] != before["interval_new_scale"]["bins"]
